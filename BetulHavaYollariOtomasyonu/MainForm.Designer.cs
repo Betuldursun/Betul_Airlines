@@ -13,13 +13,13 @@
             base.Dispose(disposing);
         }
 
-        #region Windows Form Designer generated code
-
         private void InitializeComponent()
         {
             this.panelUst = new System.Windows.Forms.Panel();
             this.lblBaslik = new System.Windows.Forms.Label();
-            this.lblAltBaslik = new System.Windows.Forms.Label();
+            this.picUcak1 = new System.Windows.Forms.PictureBox();
+            this.picUcak2 = new System.Windows.Forms.PictureBox();
+            this.picUcak3 = new System.Windows.Forms.PictureBox();
             this.tabAna = new System.Windows.Forms.TabControl();
             this.tpUcuslar = new System.Windows.Forms.TabPage();
             this.dgvUcus = new System.Windows.Forms.DataGridView();
@@ -39,10 +39,10 @@
             this.numUcusKoltuk = new System.Windows.Forms.NumericUpDown();
             this.lblUcusKoltuk = new System.Windows.Forms.Label();
             this.btnUcusEkle = new System.Windows.Forms.Button();
+            this.btnUcusListele = new System.Windows.Forms.Button();
             this.btnUcusGuncelle = new System.Windows.Forms.Button();
             this.btnUcusSil = new System.Windows.Forms.Button();
-            this.btnUcusTemizle = new System.Windows.Forms.Button();
-            this.lblUcusNot = new System.Windows.Forms.Label();
+            this.btnUcusGuncellemeBaslat = new System.Windows.Forms.Button();
             this.tpHavalimanlari = new System.Windows.Forms.TabPage();
             this.dgvHavalimani = new System.Windows.Forms.DataGridView();
             this.grpHavalimani = new System.Windows.Forms.GroupBox();
@@ -53,10 +53,10 @@
             this.txtHavSehir = new System.Windows.Forms.TextBox();
             this.lblHavSehir = new System.Windows.Forms.Label();
             this.btnHavEkle = new System.Windows.Forms.Button();
+            this.btnHavListele = new System.Windows.Forms.Button();
             this.btnHavGuncelle = new System.Windows.Forms.Button();
             this.btnHavSil = new System.Windows.Forms.Button();
-            this.btnHavTemizle = new System.Windows.Forms.Button();
-            this.lblHavNot = new System.Windows.Forms.Label();
+            this.btnHavGuncellemeBaslat = new System.Windows.Forms.Button();
             this.tpYolcular = new System.Windows.Forms.TabPage();
             this.dgvYolcu = new System.Windows.Forms.DataGridView();
             this.grpYolcu = new System.Windows.Forms.GroupBox();
@@ -75,10 +75,10 @@
             this.txtYolcuEmail = new System.Windows.Forms.TextBox();
             this.lblYolcuEmail = new System.Windows.Forms.Label();
             this.btnYolcuEkle = new System.Windows.Forms.Button();
+            this.btnYolcuListele = new System.Windows.Forms.Button();
             this.btnYolcuGuncelle = new System.Windows.Forms.Button();
             this.btnYolcuSil = new System.Windows.Forms.Button();
-            this.btnYolcuTemizle = new System.Windows.Forms.Button();
-            this.lblYolcuNot = new System.Windows.Forms.Label();
+            this.btnYolcuGuncellemeBaslat = new System.Windows.Forms.Button();
             this.tpRezervasyonlar = new System.Windows.Forms.TabPage();
             this.dgvRezervasyon = new System.Windows.Forms.DataGridView();
             this.grpRezervasyon = new System.Windows.Forms.GroupBox();
@@ -91,10 +91,10 @@
             this.cmbRezervasyonDurum = new System.Windows.Forms.ComboBox();
             this.lblRezDurum = new System.Windows.Forms.Label();
             this.btnRezEkle = new System.Windows.Forms.Button();
+            this.btnRezListele = new System.Windows.Forms.Button();
             this.btnRezGuncelle = new System.Windows.Forms.Button();
             this.btnRezSil = new System.Windows.Forms.Button();
-            this.btnRezTemizle = new System.Windows.Forms.Button();
-            this.lblRezNot = new System.Windows.Forms.Label();
+            this.btnRezGuncellemeBaslat = new System.Windows.Forms.Button();
             this.tpBiletler = new System.Windows.Forms.TabPage();
             this.dgvBilet = new System.Windows.Forms.DataGridView();
             this.grpBilet = new System.Windows.Forms.GroupBox();
@@ -107,10 +107,10 @@
             this.numBiletFiyat = new System.Windows.Forms.NumericUpDown();
             this.lblBiletFiyat = new System.Windows.Forms.Label();
             this.btnBiletEkle = new System.Windows.Forms.Button();
+            this.btnBiletListele = new System.Windows.Forms.Button();
             this.btnBiletGuncelle = new System.Windows.Forms.Button();
             this.btnBiletSil = new System.Windows.Forms.Button();
-            this.btnBiletTemizle = new System.Windows.Forms.Button();
-            this.lblBiletNot = new System.Windows.Forms.Label();
+            this.btnBiletGuncellemeBaslat = new System.Windows.Forms.Button();
             this.tpOdemeler = new System.Windows.Forms.TabPage();
             this.dgvOdeme = new System.Windows.Forms.DataGridView();
             this.grpOdeme = new System.Windows.Forms.GroupBox();
@@ -121,10 +121,10 @@
             this.cmbOdemeTuru = new System.Windows.Forms.ComboBox();
             this.lblOdemeTur = new System.Windows.Forms.Label();
             this.btnOdemeEkle = new System.Windows.Forms.Button();
+            this.btnOdemeListele = new System.Windows.Forms.Button();
             this.btnOdemeGuncelle = new System.Windows.Forms.Button();
             this.btnOdemeSil = new System.Windows.Forms.Button();
-            this.btnOdemeTemizle = new System.Windows.Forms.Button();
-            this.lblOdemeNot = new System.Windows.Forms.Label();
+            this.btnOdemeGuncellemeBaslat = new System.Windows.Forms.Button();
             this.tpBagajlar = new System.Windows.Forms.TabPage();
             this.dgvBagaj = new System.Windows.Forms.DataGridView();
             this.grpBagaj = new System.Windows.Forms.GroupBox();
@@ -137,15 +137,10 @@
             this.numBagajUcret = new System.Windows.Forms.NumericUpDown();
             this.lblBagajUcret = new System.Windows.Forms.Label();
             this.btnBagajEkle = new System.Windows.Forms.Button();
+            this.btnBagajListele = new System.Windows.Forms.Button();
             this.btnBagajGuncelle = new System.Windows.Forms.Button();
             this.btnBagajSil = new System.Windows.Forms.Button();
-            this.btnBagajTemizle = new System.Windows.Forms.Button();
-            this.lblBagajNot = new System.Windows.Forms.Label();
-            this.tpRaporlar = new System.Windows.Forms.TabPage();
-            this.dgvRapor = new System.Windows.Forms.DataGridView();
-            this.btnRaporEnPahali = new System.Windows.Forms.Button();
-            this.btnRaporYolcuOzet = new System.Windows.Forms.Button();
-            this.btnRaporDoluluk = new System.Windows.Forms.Button();
+            this.btnBagajGuncellemeBaslat = new System.Windows.Forms.Button();
             this.panelUst.SuspendLayout();
             this.tabAna.SuspendLayout();
             this.tpUcuslar.SuspendLayout();
@@ -175,41 +170,47 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvBagaj)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numBagajAgirlik)).BeginInit();
             ((System.ComponentModel.ISupportInitialize)(this.numBagajUcret)).BeginInit();
-            this.tpRaporlar.SuspendLayout();
-            ((System.ComponentModel.ISupportInitialize)(this.dgvRapor)).BeginInit();
             this.SuspendLayout();
-            //
-            // panelUst
-            //
-            this.panelUst.BackColor = System.Drawing.Color.FromArgb(20, 48, 96);
-            this.panelUst.Controls.Add(this.lblAltBaslik);
+            this.panelUst.BackColor = System.Drawing.Color.FromArgb(10, 186, 181);
             this.panelUst.Controls.Add(this.lblBaslik);
+            this.panelUst.Controls.Add(this.picUcak3);
+            this.panelUst.Controls.Add(this.picUcak2);
+            this.panelUst.Controls.Add(this.picUcak1);
             this.panelUst.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelUst.Location = new System.Drawing.Point(0, 0);
             this.panelUst.Name = "panelUst";
             this.panelUst.Size = new System.Drawing.Size(1280, 66);
             this.panelUst.TabIndex = 0;
-            //
-            // lblBaslik
-            //
             this.lblBaslik.AutoSize = true;
             this.lblBaslik.Font = new System.Drawing.Font("Segoe UI", 18F, System.Drawing.FontStyle.Bold);
-            this.lblBaslik.ForeColor = System.Drawing.Color.White;
-            this.lblBaslik.Location = new System.Drawing.Point(20, 9);
+            this.lblBaslik.ForeColor = System.Drawing.Color.FromArgb(5, 59, 64);
+            this.lblBaslik.Location = new System.Drawing.Point(20, 16);
             this.lblBaslik.Name = "lblBaslik";
             this.lblBaslik.Text = "Betül Hava Yolları Otomasyonu";
-            //
-            // lblAltBaslik
-            //
-            this.lblAltBaslik.AutoSize = true;
-            this.lblAltBaslik.Font = new System.Drawing.Font("Segoe UI", 9.5F);
-            this.lblAltBaslik.ForeColor = System.Drawing.Color.FromArgb(190, 210, 240);
-            this.lblAltBaslik.Location = new System.Drawing.Point(23, 42);
-            this.lblAltBaslik.Name = "lblAltBaslik";
-            this.lblAltBaslik.Text = "Uçuş, Rezervasyon, Bilet ve Ödeme Yönetim Sistemi";
-            //
-            // tabAna
-            //
+            this.picUcak1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.picUcak1.BackColor = System.Drawing.Color.Transparent;
+            this.picUcak1.Location = new System.Drawing.Point(1208, 9);
+            this.picUcak1.Name = "picUcak1";
+            this.picUcak1.Size = new System.Drawing.Size(46, 46);
+            this.picUcak1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picUcak1.TabIndex = 2;
+            this.picUcak1.TabStop = false;
+            this.picUcak2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.picUcak2.BackColor = System.Drawing.Color.Transparent;
+            this.picUcak2.Location = new System.Drawing.Point(1170, 18);
+            this.picUcak2.Name = "picUcak2";
+            this.picUcak2.Size = new System.Drawing.Size(30, 30);
+            this.picUcak2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picUcak2.TabIndex = 3;
+            this.picUcak2.TabStop = false;
+            this.picUcak3.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
+            this.picUcak3.BackColor = System.Drawing.Color.Transparent;
+            this.picUcak3.Location = new System.Drawing.Point(1146, 29);
+            this.picUcak3.Name = "picUcak3";
+            this.picUcak3.Size = new System.Drawing.Size(18, 18);
+            this.picUcak3.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
+            this.picUcak3.TabIndex = 4;
+            this.picUcak3.TabStop = false;
             this.tabAna.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
             this.tabAna.Controls.Add(this.tpUcuslar);
             this.tabAna.Controls.Add(this.tpHavalimanlari);
@@ -218,16 +219,12 @@
             this.tabAna.Controls.Add(this.tpBiletler);
             this.tabAna.Controls.Add(this.tpOdemeler);
             this.tabAna.Controls.Add(this.tpBagajlar);
-            this.tabAna.Controls.Add(this.tpRaporlar);
             this.tabAna.Font = new System.Drawing.Font("Segoe UI", 9.5F);
             this.tabAna.Location = new System.Drawing.Point(12, 76);
             this.tabAna.Name = "tabAna";
             this.tabAna.SelectedIndex = 0;
             this.tabAna.Size = new System.Drawing.Size(1256, 672);
             this.tabAna.TabIndex = 1;
-            //
-            // tpUcuslar
-            //
             this.tpUcuslar.Controls.Add(this.dgvUcus);
             this.tpUcuslar.Controls.Add(this.grpUcus);
             this.tpUcuslar.Location = new System.Drawing.Point(4, 31);
@@ -235,10 +232,8 @@
             this.tpUcuslar.Size = new System.Drawing.Size(1248, 637);
             this.tpUcuslar.TabIndex = 0;
             this.tpUcuslar.Text = "Uçuşlar";
-            this.tpUcuslar.UseVisualStyleBackColor = true;
-            //
-            // dgvUcus
-            //
+            this.tpUcuslar.UseVisualStyleBackColor = false;
+            this.tpUcuslar.BackColor = System.Drawing.Color.FromArgb(228, 247, 245);
             this.dgvUcus.AllowUserToAddRows = false;
             this.dgvUcus.AllowUserToDeleteRows = false;
             this.dgvUcus.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
@@ -254,15 +249,12 @@
             this.dgvUcus.Size = new System.Drawing.Size(822, 604);
             this.dgvUcus.TabIndex = 0;
             this.dgvUcus.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvUcus_CellClick);
-            //
-            // grpUcus
-            //
             this.grpUcus.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Right)));
-            this.grpUcus.Controls.Add(this.lblUcusNot);
-            this.grpUcus.Controls.Add(this.btnUcusTemizle);
+            this.grpUcus.Controls.Add(this.btnUcusGuncellemeBaslat);
             this.grpUcus.Controls.Add(this.btnUcusSil);
             this.grpUcus.Controls.Add(this.btnUcusGuncelle);
             this.grpUcus.Controls.Add(this.btnUcusEkle);
+            this.grpUcus.Controls.Add(this.btnUcusListele);
             this.grpUcus.Controls.Add(this.numUcusKoltuk);
             this.grpUcus.Controls.Add(this.lblUcusKoltuk);
             this.grpUcus.Controls.Add(this.numUcusFiyat);
@@ -283,105 +275,66 @@
             this.grpUcus.TabIndex = 1;
             this.grpUcus.TabStop = false;
             this.grpUcus.Text = "Uçuş Bilgileri";
-            //
-            // txtUcusKodu
-            //
             this.txtUcusKodu.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtUcusKodu.MaxLength = 8;
             this.txtUcusKodu.Location = new System.Drawing.Point(150, 36);
             this.txtUcusKodu.Name = "txtUcusKodu";
             this.txtUcusKodu.Size = new System.Drawing.Size(226, 27);
             this.txtUcusKodu.TabIndex = 0;
-            //
-            // lblUcusKodu
-            //
             this.lblUcusKodu.AutoSize = true;
             this.lblUcusKodu.Location = new System.Drawing.Point(16, 41);
             this.lblUcusKodu.Name = "lblUcusKodu";
             this.lblUcusKodu.Text = "Uçuş Kodu:";
-            //
-            // cmbUcusKalkis
-            //
             this.cmbUcusKalkis.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbUcusKalkis.FormattingEnabled = true;
             this.cmbUcusKalkis.Location = new System.Drawing.Point(150, 80);
             this.cmbUcusKalkis.Name = "cmbUcusKalkis";
             this.cmbUcusKalkis.Size = new System.Drawing.Size(226, 28);
             this.cmbUcusKalkis.TabIndex = 1;
-            //
-            // lblUcusKalkis
-            //
             this.lblUcusKalkis.AutoSize = true;
             this.lblUcusKalkis.Location = new System.Drawing.Point(16, 85);
             this.lblUcusKalkis.Name = "lblUcusKalkis";
             this.lblUcusKalkis.Text = "Kalkış Havalimanı:";
-            //
-            // cmbUcusVaris
-            //
             this.cmbUcusVaris.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbUcusVaris.FormattingEnabled = true;
             this.cmbUcusVaris.Location = new System.Drawing.Point(150, 124);
             this.cmbUcusVaris.Name = "cmbUcusVaris";
             this.cmbUcusVaris.Size = new System.Drawing.Size(226, 28);
             this.cmbUcusVaris.TabIndex = 2;
-            //
-            // lblUcusVaris
-            //
             this.lblUcusVaris.AutoSize = true;
             this.lblUcusVaris.Location = new System.Drawing.Point(16, 129);
             this.lblUcusVaris.Name = "lblUcusVaris";
             this.lblUcusVaris.Text = "Varış Havalimanı:";
-            //
-            // dtpUcusKalkis
-            //
             this.dtpUcusKalkis.CustomFormat = "dd.MM.yyyy HH:mm";
             this.dtpUcusKalkis.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpUcusKalkis.Location = new System.Drawing.Point(150, 168);
             this.dtpUcusKalkis.Name = "dtpUcusKalkis";
             this.dtpUcusKalkis.Size = new System.Drawing.Size(226, 28);
             this.dtpUcusKalkis.TabIndex = 3;
-            //
-            // lblUcusKalkisZaman
-            //
             this.lblUcusKalkisZaman.AutoSize = true;
             this.lblUcusKalkisZaman.Location = new System.Drawing.Point(16, 173);
             this.lblUcusKalkisZaman.Name = "lblUcusKalkisZaman";
             this.lblUcusKalkisZaman.Text = "Kalkış Zamanı:";
-            //
-            // dtpUcusVaris
-            //
             this.dtpUcusVaris.CustomFormat = "dd.MM.yyyy HH:mm";
             this.dtpUcusVaris.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpUcusVaris.Location = new System.Drawing.Point(150, 212);
             this.dtpUcusVaris.Name = "dtpUcusVaris";
             this.dtpUcusVaris.Size = new System.Drawing.Size(226, 28);
             this.dtpUcusVaris.TabIndex = 4;
-            //
-            // lblUcusVarisZaman
-            //
             this.lblUcusVarisZaman.AutoSize = true;
             this.lblUcusVarisZaman.Location = new System.Drawing.Point(16, 217);
             this.lblUcusVarisZaman.Name = "lblUcusVarisZaman";
             this.lblUcusVarisZaman.Text = "Varış Zamanı:";
-            //
-            // numUcusFiyat
-            //
             this.numUcusFiyat.DecimalPlaces = 2;
             this.numUcusFiyat.Maximum = 1000000;
             this.numUcusFiyat.Location = new System.Drawing.Point(150, 256);
             this.numUcusFiyat.Name = "numUcusFiyat";
             this.numUcusFiyat.Size = new System.Drawing.Size(226, 27);
             this.numUcusFiyat.TabIndex = 5;
-            //
-            // lblUcusFiyat
-            //
             this.lblUcusFiyat.AutoSize = true;
             this.lblUcusFiyat.Location = new System.Drawing.Point(16, 261);
             this.lblUcusFiyat.Name = "lblUcusFiyat";
             this.lblUcusFiyat.Text = "Temel Fiyat (TL):";
-            //
-            // numUcusKoltuk
-            //
             this.numUcusKoltuk.Maximum = 1000;
             this.numUcusKoltuk.Minimum = 1;
             this.numUcusKoltuk.Value = 180;
@@ -389,89 +342,75 @@
             this.numUcusKoltuk.Name = "numUcusKoltuk";
             this.numUcusKoltuk.Size = new System.Drawing.Size(226, 27);
             this.numUcusKoltuk.TabIndex = 6;
-            //
-            // lblUcusKoltuk
-            //
             this.lblUcusKoltuk.AutoSize = true;
             this.lblUcusKoltuk.Location = new System.Drawing.Point(16, 305);
             this.lblUcusKoltuk.Name = "lblUcusKoltuk";
             this.lblUcusKoltuk.Text = "Toplam Koltuk:";
-            //
-            // btnUcusEkle
-            //
-            this.btnUcusEkle.BackColor = System.Drawing.Color.FromArgb(39, 174, 96);
+            this.btnUcusListele.BackColor = System.Drawing.Color.FromArgb(9, 107, 110);
+            this.btnUcusListele.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUcusListele.FlatAppearance.BorderSize = 0;
+            this.btnUcusListele.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUcusListele.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnUcusListele.ForeColor = System.Drawing.Color.White;
+            this.btnUcusListele.Location = new System.Drawing.Point(16, 352);
+            this.btnUcusListele.Name = "btnUcusListele";
+            this.btnUcusListele.Size = new System.Drawing.Size(362, 38);
+            this.btnUcusListele.TabIndex = 8;
+            this.btnUcusListele.Text = "LİSTELE";
+            this.btnUcusListele.UseVisualStyleBackColor = false;
+            this.btnUcusListele.Click += new System.EventHandler(this.btnUcusListele_Click);
+            this.btnUcusEkle.BackColor = System.Drawing.Color.FromArgb(22, 140, 118);
             this.btnUcusEkle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnUcusEkle.FlatAppearance.BorderSize = 0;
             this.btnUcusEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUcusEkle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnUcusEkle.ForeColor = System.Drawing.Color.White;
-            this.btnUcusEkle.Location = new System.Drawing.Point(16, 360);
+            this.btnUcusEkle.Location = new System.Drawing.Point(16, 400);
             this.btnUcusEkle.Name = "btnUcusEkle";
             this.btnUcusEkle.Size = new System.Drawing.Size(174, 40);
             this.btnUcusEkle.TabIndex = 7;
             this.btnUcusEkle.Text = "Ekle";
             this.btnUcusEkle.UseVisualStyleBackColor = false;
             this.btnUcusEkle.Click += new System.EventHandler(this.btnUcusEkle_Click);
-            //
-            // btnUcusGuncelle
-            //
-            this.btnUcusGuncelle.BackColor = System.Drawing.Color.FromArgb(41, 128, 185);
+            this.btnUcusGuncelle.BackColor = System.Drawing.Color.FromArgb(25, 112, 148);
             this.btnUcusGuncelle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnUcusGuncelle.FlatAppearance.BorderSize = 0;
             this.btnUcusGuncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUcusGuncelle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnUcusGuncelle.ForeColor = System.Drawing.Color.White;
-            this.btnUcusGuncelle.Location = new System.Drawing.Point(204, 360);
+            this.btnUcusGuncelle.Location = new System.Drawing.Point(204, 400);
             this.btnUcusGuncelle.Name = "btnUcusGuncelle";
             this.btnUcusGuncelle.Size = new System.Drawing.Size(174, 40);
             this.btnUcusGuncelle.TabIndex = 8;
             this.btnUcusGuncelle.Text = "Güncelle";
             this.btnUcusGuncelle.UseVisualStyleBackColor = false;
             this.btnUcusGuncelle.Click += new System.EventHandler(this.btnUcusGuncelle_Click);
-            //
-            // btnUcusSil
-            //
-            this.btnUcusSil.BackColor = System.Drawing.Color.FromArgb(192, 57, 43);
+            this.btnUcusSil.BackColor = System.Drawing.Color.FromArgb(196, 84, 76);
             this.btnUcusSil.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnUcusSil.FlatAppearance.BorderSize = 0;
             this.btnUcusSil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnUcusSil.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnUcusSil.ForeColor = System.Drawing.Color.White;
-            this.btnUcusSil.Location = new System.Drawing.Point(16, 412);
+            this.btnUcusSil.Location = new System.Drawing.Point(16, 450);
             this.btnUcusSil.Name = "btnUcusSil";
             this.btnUcusSil.Size = new System.Drawing.Size(174, 40);
             this.btnUcusSil.TabIndex = 9;
             this.btnUcusSil.Text = "Sil";
             this.btnUcusSil.UseVisualStyleBackColor = false;
             this.btnUcusSil.Click += new System.EventHandler(this.btnUcusSil_Click);
-            //
-            // btnUcusTemizle
-            //
-            this.btnUcusTemizle.BackColor = System.Drawing.Color.FromArgb(127, 140, 141);
-            this.btnUcusTemizle.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnUcusTemizle.FlatAppearance.BorderSize = 0;
-            this.btnUcusTemizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnUcusTemizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnUcusTemizle.ForeColor = System.Drawing.Color.White;
-            this.btnUcusTemizle.Location = new System.Drawing.Point(204, 412);
-            this.btnUcusTemizle.Name = "btnUcusTemizle";
-            this.btnUcusTemizle.Size = new System.Drawing.Size(174, 40);
-            this.btnUcusTemizle.TabIndex = 10;
-            this.btnUcusTemizle.Text = "Temizle";
-            this.btnUcusTemizle.UseVisualStyleBackColor = false;
-            this.btnUcusTemizle.Click += new System.EventHandler(this.btnUcusTemizle_Click);
-            //
-            // lblUcusNot
-            //
-            this.lblUcusNot.AutoSize = true;
-            this.lblUcusNot.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Italic);
-            this.lblUcusNot.ForeColor = System.Drawing.Color.DimGray;
-            this.lblUcusNot.Location = new System.Drawing.Point(16, 478);
-            this.lblUcusNot.Name = "lblUcusNot";
-            this.lblUcusNot.Text = "Güncelleme veya silme için listeden bir kayıt seçin.";
-            //
-            // tpHavalimanlari
-            //
+            this.btnUcusGuncellemeBaslat.BackColor = System.Drawing.Color.FromArgb(0, 138, 136);
+            this.btnUcusGuncellemeBaslat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnUcusGuncellemeBaslat.FlatAppearance.BorderSize = 0;
+            this.btnUcusGuncellemeBaslat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnUcusGuncellemeBaslat.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnUcusGuncellemeBaslat.ForeColor = System.Drawing.Color.White;
+            this.btnUcusGuncellemeBaslat.Location = new System.Drawing.Point(204, 450);
+            this.btnUcusGuncellemeBaslat.Name = "btnUcusGuncellemeBaslat";
+            this.btnUcusGuncellemeBaslat.Size = new System.Drawing.Size(174, 40);
+            this.btnUcusGuncellemeBaslat.TabIndex = 10;
+            this.btnUcusGuncellemeBaslat.Text = "Güncelleme Başlat";
+            this.btnUcusGuncellemeBaslat.UseVisualStyleBackColor = false;
+            this.btnUcusGuncellemeBaslat.Click += new System.EventHandler(this.btnUcusGuncellemeBaslat_Click);
             this.tpHavalimanlari.Controls.Add(this.dgvHavalimani);
             this.tpHavalimanlari.Controls.Add(this.grpHavalimani);
             this.tpHavalimanlari.Location = new System.Drawing.Point(4, 31);
@@ -479,10 +418,8 @@
             this.tpHavalimanlari.Size = new System.Drawing.Size(1248, 637);
             this.tpHavalimanlari.TabIndex = 1;
             this.tpHavalimanlari.Text = "Havalimanları";
-            this.tpHavalimanlari.UseVisualStyleBackColor = true;
-            //
-            // dgvHavalimani
-            //
+            this.tpHavalimanlari.UseVisualStyleBackColor = false;
+            this.tpHavalimanlari.BackColor = System.Drawing.Color.FromArgb(228, 247, 245);
             this.dgvHavalimani.AllowUserToAddRows = false;
             this.dgvHavalimani.AllowUserToDeleteRows = false;
             this.dgvHavalimani.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
@@ -498,15 +435,12 @@
             this.dgvHavalimani.Size = new System.Drawing.Size(822, 604);
             this.dgvHavalimani.TabIndex = 0;
             this.dgvHavalimani.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvHavalimani_CellClick);
-            //
-            // grpHavalimani
-            //
             this.grpHavalimani.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Right)));
-            this.grpHavalimani.Controls.Add(this.lblHavNot);
-            this.grpHavalimani.Controls.Add(this.btnHavTemizle);
+            this.grpHavalimani.Controls.Add(this.btnHavGuncellemeBaslat);
             this.grpHavalimani.Controls.Add(this.btnHavSil);
             this.grpHavalimani.Controls.Add(this.btnHavGuncelle);
             this.grpHavalimani.Controls.Add(this.btnHavEkle);
+            this.grpHavalimani.Controls.Add(this.btnHavListele);
             this.grpHavalimani.Controls.Add(this.txtHavSehir);
             this.grpHavalimani.Controls.Add(this.lblHavSehir);
             this.grpHavalimani.Controls.Add(this.txtHavAd);
@@ -519,126 +453,97 @@
             this.grpHavalimani.TabIndex = 1;
             this.grpHavalimani.TabStop = false;
             this.grpHavalimani.Text = "Havalimanı Bilgileri";
-            //
-            // txtHavKod
-            //
             this.txtHavKod.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtHavKod.MaxLength = 3;
             this.txtHavKod.Location = new System.Drawing.Point(150, 36);
             this.txtHavKod.Name = "txtHavKod";
             this.txtHavKod.Size = new System.Drawing.Size(226, 27);
             this.txtHavKod.TabIndex = 0;
-            //
-            // lblHavKod
-            //
             this.lblHavKod.AutoSize = true;
             this.lblHavKod.Location = new System.Drawing.Point(16, 41);
             this.lblHavKod.Name = "lblHavKod";
             this.lblHavKod.Text = "IATA Kodu:";
-            //
-            // txtHavAd
-            //
             this.txtHavAd.Location = new System.Drawing.Point(150, 80);
             this.txtHavAd.Name = "txtHavAd";
             this.txtHavAd.Size = new System.Drawing.Size(226, 27);
             this.txtHavAd.TabIndex = 1;
-            //
-            // lblHavAd
-            //
             this.lblHavAd.AutoSize = true;
             this.lblHavAd.Location = new System.Drawing.Point(16, 85);
             this.lblHavAd.Name = "lblHavAd";
             this.lblHavAd.Text = "Havalimanı Adı:";
-            //
-            // txtHavSehir
-            //
             this.txtHavSehir.Location = new System.Drawing.Point(150, 124);
             this.txtHavSehir.Name = "txtHavSehir";
             this.txtHavSehir.Size = new System.Drawing.Size(226, 27);
             this.txtHavSehir.TabIndex = 2;
-            //
-            // lblHavSehir
-            //
             this.lblHavSehir.AutoSize = true;
             this.lblHavSehir.Location = new System.Drawing.Point(16, 129);
             this.lblHavSehir.Name = "lblHavSehir";
             this.lblHavSehir.Text = "Şehir:";
-            //
-            // btnHavEkle
-            //
-            this.btnHavEkle.BackColor = System.Drawing.Color.FromArgb(39, 174, 96);
+            this.btnHavListele.BackColor = System.Drawing.Color.FromArgb(9, 107, 110);
+            this.btnHavListele.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHavListele.FlatAppearance.BorderSize = 0;
+            this.btnHavListele.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHavListele.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnHavListele.ForeColor = System.Drawing.Color.White;
+            this.btnHavListele.Location = new System.Drawing.Point(16, 352);
+            this.btnHavListele.Name = "btnHavListele";
+            this.btnHavListele.Size = new System.Drawing.Size(362, 38);
+            this.btnHavListele.TabIndex = 8;
+            this.btnHavListele.Text = "LİSTELE";
+            this.btnHavListele.UseVisualStyleBackColor = false;
+            this.btnHavListele.Click += new System.EventHandler(this.btnHavListele_Click);
+            this.btnHavEkle.BackColor = System.Drawing.Color.FromArgb(22, 140, 118);
             this.btnHavEkle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnHavEkle.FlatAppearance.BorderSize = 0;
             this.btnHavEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHavEkle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnHavEkle.ForeColor = System.Drawing.Color.White;
-            this.btnHavEkle.Location = new System.Drawing.Point(16, 360);
+            this.btnHavEkle.Location = new System.Drawing.Point(16, 400);
             this.btnHavEkle.Name = "btnHavEkle";
             this.btnHavEkle.Size = new System.Drawing.Size(174, 40);
             this.btnHavEkle.TabIndex = 3;
             this.btnHavEkle.Text = "Ekle";
             this.btnHavEkle.UseVisualStyleBackColor = false;
             this.btnHavEkle.Click += new System.EventHandler(this.btnHavEkle_Click);
-            //
-            // btnHavGuncelle
-            //
-            this.btnHavGuncelle.BackColor = System.Drawing.Color.FromArgb(41, 128, 185);
+            this.btnHavGuncelle.BackColor = System.Drawing.Color.FromArgb(25, 112, 148);
             this.btnHavGuncelle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnHavGuncelle.FlatAppearance.BorderSize = 0;
             this.btnHavGuncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHavGuncelle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnHavGuncelle.ForeColor = System.Drawing.Color.White;
-            this.btnHavGuncelle.Location = new System.Drawing.Point(204, 360);
+            this.btnHavGuncelle.Location = new System.Drawing.Point(204, 400);
             this.btnHavGuncelle.Name = "btnHavGuncelle";
             this.btnHavGuncelle.Size = new System.Drawing.Size(174, 40);
             this.btnHavGuncelle.TabIndex = 4;
             this.btnHavGuncelle.Text = "Güncelle";
             this.btnHavGuncelle.UseVisualStyleBackColor = false;
             this.btnHavGuncelle.Click += new System.EventHandler(this.btnHavGuncelle_Click);
-            //
-            // btnHavSil
-            //
-            this.btnHavSil.BackColor = System.Drawing.Color.FromArgb(192, 57, 43);
+            this.btnHavSil.BackColor = System.Drawing.Color.FromArgb(196, 84, 76);
             this.btnHavSil.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnHavSil.FlatAppearance.BorderSize = 0;
             this.btnHavSil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnHavSil.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnHavSil.ForeColor = System.Drawing.Color.White;
-            this.btnHavSil.Location = new System.Drawing.Point(16, 412);
+            this.btnHavSil.Location = new System.Drawing.Point(16, 450);
             this.btnHavSil.Name = "btnHavSil";
             this.btnHavSil.Size = new System.Drawing.Size(174, 40);
             this.btnHavSil.TabIndex = 5;
             this.btnHavSil.Text = "Sil";
             this.btnHavSil.UseVisualStyleBackColor = false;
             this.btnHavSil.Click += new System.EventHandler(this.btnHavSil_Click);
-            //
-            // btnHavTemizle
-            //
-            this.btnHavTemizle.BackColor = System.Drawing.Color.FromArgb(127, 140, 141);
-            this.btnHavTemizle.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnHavTemizle.FlatAppearance.BorderSize = 0;
-            this.btnHavTemizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnHavTemizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnHavTemizle.ForeColor = System.Drawing.Color.White;
-            this.btnHavTemizle.Location = new System.Drawing.Point(204, 412);
-            this.btnHavTemizle.Name = "btnHavTemizle";
-            this.btnHavTemizle.Size = new System.Drawing.Size(174, 40);
-            this.btnHavTemizle.TabIndex = 6;
-            this.btnHavTemizle.Text = "Temizle";
-            this.btnHavTemizle.UseVisualStyleBackColor = false;
-            this.btnHavTemizle.Click += new System.EventHandler(this.btnHavTemizle_Click);
-            //
-            // lblHavNot
-            //
-            this.lblHavNot.AutoSize = true;
-            this.lblHavNot.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Italic);
-            this.lblHavNot.ForeColor = System.Drawing.Color.DimGray;
-            this.lblHavNot.Location = new System.Drawing.Point(16, 478);
-            this.lblHavNot.Name = "lblHavNot";
-            this.lblHavNot.Text = "Güncelleme veya silme için listeden bir kayıt seçin.";
-            //
-            // tpYolcular
-            //
+            this.btnHavGuncellemeBaslat.BackColor = System.Drawing.Color.FromArgb(0, 138, 136);
+            this.btnHavGuncellemeBaslat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnHavGuncellemeBaslat.FlatAppearance.BorderSize = 0;
+            this.btnHavGuncellemeBaslat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnHavGuncellemeBaslat.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnHavGuncellemeBaslat.ForeColor = System.Drawing.Color.White;
+            this.btnHavGuncellemeBaslat.Location = new System.Drawing.Point(204, 450);
+            this.btnHavGuncellemeBaslat.Name = "btnHavGuncellemeBaslat";
+            this.btnHavGuncellemeBaslat.Size = new System.Drawing.Size(174, 40);
+            this.btnHavGuncellemeBaslat.TabIndex = 6;
+            this.btnHavGuncellemeBaslat.Text = "Güncelleme Başlat";
+            this.btnHavGuncellemeBaslat.UseVisualStyleBackColor = false;
+            this.btnHavGuncellemeBaslat.Click += new System.EventHandler(this.btnHavGuncellemeBaslat_Click);
             this.tpYolcular.Controls.Add(this.dgvYolcu);
             this.tpYolcular.Controls.Add(this.grpYolcu);
             this.tpYolcular.Location = new System.Drawing.Point(4, 31);
@@ -646,10 +551,8 @@
             this.tpYolcular.Size = new System.Drawing.Size(1248, 637);
             this.tpYolcular.TabIndex = 2;
             this.tpYolcular.Text = "Yolcular";
-            this.tpYolcular.UseVisualStyleBackColor = true;
-            //
-            // dgvYolcu
-            //
+            this.tpYolcular.UseVisualStyleBackColor = false;
+            this.tpYolcular.BackColor = System.Drawing.Color.FromArgb(228, 247, 245);
             this.dgvYolcu.AllowUserToAddRows = false;
             this.dgvYolcu.AllowUserToDeleteRows = false;
             this.dgvYolcu.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
@@ -665,15 +568,12 @@
             this.dgvYolcu.Size = new System.Drawing.Size(822, 604);
             this.dgvYolcu.TabIndex = 0;
             this.dgvYolcu.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvYolcu_CellClick);
-            //
-            // grpYolcu
-            //
             this.grpYolcu.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Right)));
-            this.grpYolcu.Controls.Add(this.lblYolcuNot);
-            this.grpYolcu.Controls.Add(this.btnYolcuTemizle);
+            this.grpYolcu.Controls.Add(this.btnYolcuGuncellemeBaslat);
             this.grpYolcu.Controls.Add(this.btnYolcuSil);
             this.grpYolcu.Controls.Add(this.btnYolcuGuncelle);
             this.grpYolcu.Controls.Add(this.btnYolcuEkle);
+            this.grpYolcu.Controls.Add(this.btnYolcuListele);
             this.grpYolcu.Controls.Add(this.txtYolcuEmail);
             this.grpYolcu.Controls.Add(this.lblYolcuEmail);
             this.grpYolcu.Controls.Add(this.txtYolcuTelefon);
@@ -694,189 +594,136 @@
             this.grpYolcu.TabIndex = 1;
             this.grpYolcu.TabStop = false;
             this.grpYolcu.Text = "Yolcu Bilgileri";
-            //
-            // txtYolcuTc
-            //
             this.txtYolcuTc.MaxLength = 11;
             this.txtYolcuTc.Location = new System.Drawing.Point(150, 36);
             this.txtYolcuTc.Name = "txtYolcuTc";
             this.txtYolcuTc.Size = new System.Drawing.Size(226, 27);
             this.txtYolcuTc.TabIndex = 0;
-            //
-            // lblYolcuTc
-            //
             this.lblYolcuTc.AutoSize = true;
             this.lblYolcuTc.Location = new System.Drawing.Point(16, 41);
             this.lblYolcuTc.Name = "lblYolcuTc";
             this.lblYolcuTc.Text = "T.C. Kimlik No:";
-            //
-            // txtYolcuAd
-            //
             this.txtYolcuAd.MaxLength = 30;
             this.txtYolcuAd.Location = new System.Drawing.Point(150, 80);
             this.txtYolcuAd.Name = "txtYolcuAd";
             this.txtYolcuAd.Size = new System.Drawing.Size(226, 27);
             this.txtYolcuAd.TabIndex = 1;
-            //
-            // lblYolcuAd
-            //
             this.lblYolcuAd.AutoSize = true;
             this.lblYolcuAd.Location = new System.Drawing.Point(16, 85);
             this.lblYolcuAd.Name = "lblYolcuAd";
             this.lblYolcuAd.Text = "Ad:";
-            //
-            // txtYolcuSoyad
-            //
             this.txtYolcuSoyad.MaxLength = 30;
             this.txtYolcuSoyad.Location = new System.Drawing.Point(150, 124);
             this.txtYolcuSoyad.Name = "txtYolcuSoyad";
             this.txtYolcuSoyad.Size = new System.Drawing.Size(226, 27);
             this.txtYolcuSoyad.TabIndex = 2;
-            //
-            // lblYolcuSoyad
-            //
             this.lblYolcuSoyad.AutoSize = true;
             this.lblYolcuSoyad.Location = new System.Drawing.Point(16, 129);
             this.lblYolcuSoyad.Name = "lblYolcuSoyad";
             this.lblYolcuSoyad.Text = "Soyad:";
-            //
-            // dtpYolcuDogum
-            //
             this.dtpYolcuDogum.CustomFormat = "dd.MM.yyyy";
             this.dtpYolcuDogum.Format = System.Windows.Forms.DateTimePickerFormat.Custom;
             this.dtpYolcuDogum.Location = new System.Drawing.Point(150, 168);
             this.dtpYolcuDogum.Name = "dtpYolcuDogum";
             this.dtpYolcuDogum.Size = new System.Drawing.Size(226, 28);
             this.dtpYolcuDogum.TabIndex = 3;
-            //
-            // lblYolcuDogum
-            //
             this.lblYolcuDogum.AutoSize = true;
             this.lblYolcuDogum.Location = new System.Drawing.Point(16, 173);
             this.lblYolcuDogum.Name = "lblYolcuDogum";
             this.lblYolcuDogum.Text = "Doğum Tarihi:";
-            //
-            // cmbYolcuCinsiyet
-            //
             this.cmbYolcuCinsiyet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbYolcuCinsiyet.FormattingEnabled = true;
             this.cmbYolcuCinsiyet.Location = new System.Drawing.Point(150, 212);
             this.cmbYolcuCinsiyet.Name = "cmbYolcuCinsiyet";
             this.cmbYolcuCinsiyet.Size = new System.Drawing.Size(226, 28);
             this.cmbYolcuCinsiyet.TabIndex = 4;
-            //
-            // lblYolcuCinsiyet
-            //
             this.lblYolcuCinsiyet.AutoSize = true;
             this.lblYolcuCinsiyet.Location = new System.Drawing.Point(16, 217);
             this.lblYolcuCinsiyet.Name = "lblYolcuCinsiyet";
             this.lblYolcuCinsiyet.Text = "Cinsiyet (E/K):";
-            //
-            // txtYolcuTelefon
-            //
             this.txtYolcuTelefon.MaxLength = 15;
             this.txtYolcuTelefon.Location = new System.Drawing.Point(150, 256);
             this.txtYolcuTelefon.Name = "txtYolcuTelefon";
             this.txtYolcuTelefon.Size = new System.Drawing.Size(226, 27);
             this.txtYolcuTelefon.TabIndex = 5;
-            //
-            // lblYolcuTelefon
-            //
             this.lblYolcuTelefon.AutoSize = true;
             this.lblYolcuTelefon.Location = new System.Drawing.Point(16, 261);
             this.lblYolcuTelefon.Name = "lblYolcuTelefon";
             this.lblYolcuTelefon.Text = "Telefon:";
-            //
-            // txtYolcuEmail
-            //
             this.txtYolcuEmail.MaxLength = 60;
             this.txtYolcuEmail.Location = new System.Drawing.Point(150, 300);
             this.txtYolcuEmail.Name = "txtYolcuEmail";
             this.txtYolcuEmail.Size = new System.Drawing.Size(226, 27);
             this.txtYolcuEmail.TabIndex = 6;
-            //
-            // lblYolcuEmail
-            //
             this.lblYolcuEmail.AutoSize = true;
             this.lblYolcuEmail.Location = new System.Drawing.Point(16, 305);
             this.lblYolcuEmail.Name = "lblYolcuEmail";
             this.lblYolcuEmail.Text = "E-posta:";
-            //
-            // btnYolcuEkle
-            //
-            this.btnYolcuEkle.BackColor = System.Drawing.Color.FromArgb(39, 174, 96);
+            this.btnYolcuListele.BackColor = System.Drawing.Color.FromArgb(9, 107, 110);
+            this.btnYolcuListele.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnYolcuListele.FlatAppearance.BorderSize = 0;
+            this.btnYolcuListele.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnYolcuListele.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnYolcuListele.ForeColor = System.Drawing.Color.White;
+            this.btnYolcuListele.Location = new System.Drawing.Point(16, 352);
+            this.btnYolcuListele.Name = "btnYolcuListele";
+            this.btnYolcuListele.Size = new System.Drawing.Size(362, 38);
+            this.btnYolcuListele.TabIndex = 8;
+            this.btnYolcuListele.Text = "LİSTELE";
+            this.btnYolcuListele.UseVisualStyleBackColor = false;
+            this.btnYolcuListele.Click += new System.EventHandler(this.btnYolcuListele_Click);
+            this.btnYolcuEkle.BackColor = System.Drawing.Color.FromArgb(22, 140, 118);
             this.btnYolcuEkle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnYolcuEkle.FlatAppearance.BorderSize = 0;
             this.btnYolcuEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnYolcuEkle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnYolcuEkle.ForeColor = System.Drawing.Color.White;
-            this.btnYolcuEkle.Location = new System.Drawing.Point(16, 360);
+            this.btnYolcuEkle.Location = new System.Drawing.Point(16, 400);
             this.btnYolcuEkle.Name = "btnYolcuEkle";
             this.btnYolcuEkle.Size = new System.Drawing.Size(174, 40);
             this.btnYolcuEkle.TabIndex = 7;
             this.btnYolcuEkle.Text = "Ekle";
             this.btnYolcuEkle.UseVisualStyleBackColor = false;
             this.btnYolcuEkle.Click += new System.EventHandler(this.btnYolcuEkle_Click);
-            //
-            // btnYolcuGuncelle
-            //
-            this.btnYolcuGuncelle.BackColor = System.Drawing.Color.FromArgb(41, 128, 185);
+            this.btnYolcuGuncelle.BackColor = System.Drawing.Color.FromArgb(25, 112, 148);
             this.btnYolcuGuncelle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnYolcuGuncelle.FlatAppearance.BorderSize = 0;
             this.btnYolcuGuncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnYolcuGuncelle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnYolcuGuncelle.ForeColor = System.Drawing.Color.White;
-            this.btnYolcuGuncelle.Location = new System.Drawing.Point(204, 360);
+            this.btnYolcuGuncelle.Location = new System.Drawing.Point(204, 400);
             this.btnYolcuGuncelle.Name = "btnYolcuGuncelle";
             this.btnYolcuGuncelle.Size = new System.Drawing.Size(174, 40);
             this.btnYolcuGuncelle.TabIndex = 8;
             this.btnYolcuGuncelle.Text = "Güncelle";
             this.btnYolcuGuncelle.UseVisualStyleBackColor = false;
             this.btnYolcuGuncelle.Click += new System.EventHandler(this.btnYolcuGuncelle_Click);
-            //
-            // btnYolcuSil
-            //
-            this.btnYolcuSil.BackColor = System.Drawing.Color.FromArgb(192, 57, 43);
+            this.btnYolcuSil.BackColor = System.Drawing.Color.FromArgb(196, 84, 76);
             this.btnYolcuSil.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnYolcuSil.FlatAppearance.BorderSize = 0;
             this.btnYolcuSil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnYolcuSil.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnYolcuSil.ForeColor = System.Drawing.Color.White;
-            this.btnYolcuSil.Location = new System.Drawing.Point(16, 412);
+            this.btnYolcuSil.Location = new System.Drawing.Point(16, 450);
             this.btnYolcuSil.Name = "btnYolcuSil";
             this.btnYolcuSil.Size = new System.Drawing.Size(174, 40);
             this.btnYolcuSil.TabIndex = 9;
             this.btnYolcuSil.Text = "Sil";
             this.btnYolcuSil.UseVisualStyleBackColor = false;
             this.btnYolcuSil.Click += new System.EventHandler(this.btnYolcuSil_Click);
-            //
-            // btnYolcuTemizle
-            //
-            this.btnYolcuTemizle.BackColor = System.Drawing.Color.FromArgb(127, 140, 141);
-            this.btnYolcuTemizle.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnYolcuTemizle.FlatAppearance.BorderSize = 0;
-            this.btnYolcuTemizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnYolcuTemizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnYolcuTemizle.ForeColor = System.Drawing.Color.White;
-            this.btnYolcuTemizle.Location = new System.Drawing.Point(204, 412);
-            this.btnYolcuTemizle.Name = "btnYolcuTemizle";
-            this.btnYolcuTemizle.Size = new System.Drawing.Size(174, 40);
-            this.btnYolcuTemizle.TabIndex = 10;
-            this.btnYolcuTemizle.Text = "Temizle";
-            this.btnYolcuTemizle.UseVisualStyleBackColor = false;
-            this.btnYolcuTemizle.Click += new System.EventHandler(this.btnYolcuTemizle_Click);
-            //
-            // lblYolcuNot
-            //
-            this.lblYolcuNot.AutoSize = true;
-            this.lblYolcuNot.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Italic);
-            this.lblYolcuNot.ForeColor = System.Drawing.Color.DimGray;
-            this.lblYolcuNot.Location = new System.Drawing.Point(16, 478);
-            this.lblYolcuNot.Name = "lblYolcuNot";
-            this.lblYolcuNot.Text = "Güncelleme veya silme için listeden bir kayıt seçin.";
-            //
-            // tpRezervasyonlar
-            //
+            this.btnYolcuGuncellemeBaslat.BackColor = System.Drawing.Color.FromArgb(0, 138, 136);
+            this.btnYolcuGuncellemeBaslat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnYolcuGuncellemeBaslat.FlatAppearance.BorderSize = 0;
+            this.btnYolcuGuncellemeBaslat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnYolcuGuncellemeBaslat.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnYolcuGuncellemeBaslat.ForeColor = System.Drawing.Color.White;
+            this.btnYolcuGuncellemeBaslat.Location = new System.Drawing.Point(204, 450);
+            this.btnYolcuGuncellemeBaslat.Name = "btnYolcuGuncellemeBaslat";
+            this.btnYolcuGuncellemeBaslat.Size = new System.Drawing.Size(174, 40);
+            this.btnYolcuGuncellemeBaslat.TabIndex = 10;
+            this.btnYolcuGuncellemeBaslat.Text = "Güncelleme Başlat";
+            this.btnYolcuGuncellemeBaslat.UseVisualStyleBackColor = false;
+            this.btnYolcuGuncellemeBaslat.Click += new System.EventHandler(this.btnYolcuGuncellemeBaslat_Click);
             this.tpRezervasyonlar.Controls.Add(this.dgvRezervasyon);
             this.tpRezervasyonlar.Controls.Add(this.grpRezervasyon);
             this.tpRezervasyonlar.Location = new System.Drawing.Point(4, 31);
@@ -884,10 +731,8 @@
             this.tpRezervasyonlar.Size = new System.Drawing.Size(1248, 637);
             this.tpRezervasyonlar.TabIndex = 3;
             this.tpRezervasyonlar.Text = "Rezervasyonlar";
-            this.tpRezervasyonlar.UseVisualStyleBackColor = true;
-            //
-            // dgvRezervasyon
-            //
+            this.tpRezervasyonlar.UseVisualStyleBackColor = false;
+            this.tpRezervasyonlar.BackColor = System.Drawing.Color.FromArgb(228, 247, 245);
             this.dgvRezervasyon.AllowUserToAddRows = false;
             this.dgvRezervasyon.AllowUserToDeleteRows = false;
             this.dgvRezervasyon.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
@@ -903,15 +748,12 @@
             this.dgvRezervasyon.Size = new System.Drawing.Size(822, 604);
             this.dgvRezervasyon.TabIndex = 0;
             this.dgvRezervasyon.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvRezervasyon_CellClick);
-            //
-            // grpRezervasyon
-            //
             this.grpRezervasyon.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Right)));
-            this.grpRezervasyon.Controls.Add(this.lblRezNot);
-            this.grpRezervasyon.Controls.Add(this.btnRezTemizle);
+            this.grpRezervasyon.Controls.Add(this.btnRezGuncellemeBaslat);
             this.grpRezervasyon.Controls.Add(this.btnRezSil);
             this.grpRezervasyon.Controls.Add(this.btnRezGuncelle);
             this.grpRezervasyon.Controls.Add(this.btnRezEkle);
+            this.grpRezervasyon.Controls.Add(this.btnRezListele);
             this.grpRezervasyon.Controls.Add(this.cmbRezervasyonDurum);
             this.grpRezervasyon.Controls.Add(this.lblRezDurum);
             this.grpRezervasyon.Controls.Add(this.cmbRezervasyonUcus);
@@ -926,146 +768,111 @@
             this.grpRezervasyon.TabIndex = 1;
             this.grpRezervasyon.TabStop = false;
             this.grpRezervasyon.Text = "Rezervasyon Bilgileri";
-            //
-            // txtRezervasyonPnr
-            //
             this.txtRezervasyonPnr.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtRezervasyonPnr.MaxLength = 6;
             this.txtRezervasyonPnr.Location = new System.Drawing.Point(150, 36);
             this.txtRezervasyonPnr.Name = "txtRezervasyonPnr";
             this.txtRezervasyonPnr.Size = new System.Drawing.Size(226, 27);
             this.txtRezervasyonPnr.TabIndex = 0;
-            //
-            // lblRezPnr
-            //
             this.lblRezPnr.AutoSize = true;
             this.lblRezPnr.Location = new System.Drawing.Point(16, 41);
             this.lblRezPnr.Name = "lblRezPnr";
             this.lblRezPnr.Text = "PNR Kodu:";
-            //
-            // cmbRezervasyonYolcu
-            //
             this.cmbRezervasyonYolcu.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbRezervasyonYolcu.FormattingEnabled = true;
             this.cmbRezervasyonYolcu.Location = new System.Drawing.Point(150, 80);
             this.cmbRezervasyonYolcu.Name = "cmbRezervasyonYolcu";
             this.cmbRezervasyonYolcu.Size = new System.Drawing.Size(226, 28);
             this.cmbRezervasyonYolcu.TabIndex = 1;
-            //
-            // lblRezYolcu
-            //
             this.lblRezYolcu.AutoSize = true;
             this.lblRezYolcu.Location = new System.Drawing.Point(16, 85);
             this.lblRezYolcu.Name = "lblRezYolcu";
             this.lblRezYolcu.Text = "Yolcu:";
-            //
-            // cmbRezervasyonUcus
-            //
             this.cmbRezervasyonUcus.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbRezervasyonUcus.FormattingEnabled = true;
             this.cmbRezervasyonUcus.Location = new System.Drawing.Point(150, 124);
             this.cmbRezervasyonUcus.Name = "cmbRezervasyonUcus";
             this.cmbRezervasyonUcus.Size = new System.Drawing.Size(226, 28);
             this.cmbRezervasyonUcus.TabIndex = 2;
-            //
-            // lblRezUcus
-            //
             this.lblRezUcus.AutoSize = true;
             this.lblRezUcus.Location = new System.Drawing.Point(16, 129);
             this.lblRezUcus.Name = "lblRezUcus";
             this.lblRezUcus.Text = "Uçuş:";
-            //
-            // cmbRezervasyonDurum
-            //
             this.cmbRezervasyonDurum.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbRezervasyonDurum.FormattingEnabled = true;
             this.cmbRezervasyonDurum.Location = new System.Drawing.Point(150, 168);
             this.cmbRezervasyonDurum.Name = "cmbRezervasyonDurum";
             this.cmbRezervasyonDurum.Size = new System.Drawing.Size(226, 28);
             this.cmbRezervasyonDurum.TabIndex = 3;
-            //
-            // lblRezDurum
-            //
             this.lblRezDurum.AutoSize = true;
             this.lblRezDurum.Location = new System.Drawing.Point(16, 173);
             this.lblRezDurum.Name = "lblRezDurum";
             this.lblRezDurum.Text = "Durum:";
-            //
-            // btnRezEkle
-            //
-            this.btnRezEkle.BackColor = System.Drawing.Color.FromArgb(39, 174, 96);
+            this.btnRezListele.BackColor = System.Drawing.Color.FromArgb(9, 107, 110);
+            this.btnRezListele.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRezListele.FlatAppearance.BorderSize = 0;
+            this.btnRezListele.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRezListele.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnRezListele.ForeColor = System.Drawing.Color.White;
+            this.btnRezListele.Location = new System.Drawing.Point(16, 352);
+            this.btnRezListele.Name = "btnRezListele";
+            this.btnRezListele.Size = new System.Drawing.Size(362, 38);
+            this.btnRezListele.TabIndex = 8;
+            this.btnRezListele.Text = "LİSTELE";
+            this.btnRezListele.UseVisualStyleBackColor = false;
+            this.btnRezListele.Click += new System.EventHandler(this.btnRezListele_Click);
+            this.btnRezEkle.BackColor = System.Drawing.Color.FromArgb(22, 140, 118);
             this.btnRezEkle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRezEkle.FlatAppearance.BorderSize = 0;
             this.btnRezEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRezEkle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnRezEkle.ForeColor = System.Drawing.Color.White;
-            this.btnRezEkle.Location = new System.Drawing.Point(16, 360);
+            this.btnRezEkle.Location = new System.Drawing.Point(16, 400);
             this.btnRezEkle.Name = "btnRezEkle";
             this.btnRezEkle.Size = new System.Drawing.Size(174, 40);
             this.btnRezEkle.TabIndex = 4;
             this.btnRezEkle.Text = "Ekle";
             this.btnRezEkle.UseVisualStyleBackColor = false;
             this.btnRezEkle.Click += new System.EventHandler(this.btnRezEkle_Click);
-            //
-            // btnRezGuncelle
-            //
-            this.btnRezGuncelle.BackColor = System.Drawing.Color.FromArgb(41, 128, 185);
+            this.btnRezGuncelle.BackColor = System.Drawing.Color.FromArgb(25, 112, 148);
             this.btnRezGuncelle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRezGuncelle.FlatAppearance.BorderSize = 0;
             this.btnRezGuncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRezGuncelle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnRezGuncelle.ForeColor = System.Drawing.Color.White;
-            this.btnRezGuncelle.Location = new System.Drawing.Point(204, 360);
+            this.btnRezGuncelle.Location = new System.Drawing.Point(204, 400);
             this.btnRezGuncelle.Name = "btnRezGuncelle";
             this.btnRezGuncelle.Size = new System.Drawing.Size(174, 40);
             this.btnRezGuncelle.TabIndex = 5;
             this.btnRezGuncelle.Text = "Güncelle";
             this.btnRezGuncelle.UseVisualStyleBackColor = false;
             this.btnRezGuncelle.Click += new System.EventHandler(this.btnRezGuncelle_Click);
-            //
-            // btnRezSil
-            //
-            this.btnRezSil.BackColor = System.Drawing.Color.FromArgb(192, 57, 43);
+            this.btnRezSil.BackColor = System.Drawing.Color.FromArgb(196, 84, 76);
             this.btnRezSil.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnRezSil.FlatAppearance.BorderSize = 0;
             this.btnRezSil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnRezSil.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnRezSil.ForeColor = System.Drawing.Color.White;
-            this.btnRezSil.Location = new System.Drawing.Point(16, 412);
+            this.btnRezSil.Location = new System.Drawing.Point(16, 450);
             this.btnRezSil.Name = "btnRezSil";
             this.btnRezSil.Size = new System.Drawing.Size(174, 40);
             this.btnRezSil.TabIndex = 6;
             this.btnRezSil.Text = "Sil";
             this.btnRezSil.UseVisualStyleBackColor = false;
             this.btnRezSil.Click += new System.EventHandler(this.btnRezSil_Click);
-            //
-            // btnRezTemizle
-            //
-            this.btnRezTemizle.BackColor = System.Drawing.Color.FromArgb(127, 140, 141);
-            this.btnRezTemizle.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnRezTemizle.FlatAppearance.BorderSize = 0;
-            this.btnRezTemizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRezTemizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnRezTemizle.ForeColor = System.Drawing.Color.White;
-            this.btnRezTemizle.Location = new System.Drawing.Point(204, 412);
-            this.btnRezTemizle.Name = "btnRezTemizle";
-            this.btnRezTemizle.Size = new System.Drawing.Size(174, 40);
-            this.btnRezTemizle.TabIndex = 7;
-            this.btnRezTemizle.Text = "Temizle";
-            this.btnRezTemizle.UseVisualStyleBackColor = false;
-            this.btnRezTemizle.Click += new System.EventHandler(this.btnRezTemizle_Click);
-            //
-            // lblRezNot
-            //
-            this.lblRezNot.AutoSize = true;
-            this.lblRezNot.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Italic);
-            this.lblRezNot.ForeColor = System.Drawing.Color.DimGray;
-            this.lblRezNot.Location = new System.Drawing.Point(16, 478);
-            this.lblRezNot.Name = "lblRezNot";
-            this.lblRezNot.Text = "Güncelleme veya silme için listeden bir kayıt seçin.";
-            //
-            // tpBiletler
-            //
+            this.btnRezGuncellemeBaslat.BackColor = System.Drawing.Color.FromArgb(0, 138, 136);
+            this.btnRezGuncellemeBaslat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnRezGuncellemeBaslat.FlatAppearance.BorderSize = 0;
+            this.btnRezGuncellemeBaslat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnRezGuncellemeBaslat.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnRezGuncellemeBaslat.ForeColor = System.Drawing.Color.White;
+            this.btnRezGuncellemeBaslat.Location = new System.Drawing.Point(204, 450);
+            this.btnRezGuncellemeBaslat.Name = "btnRezGuncellemeBaslat";
+            this.btnRezGuncellemeBaslat.Size = new System.Drawing.Size(174, 40);
+            this.btnRezGuncellemeBaslat.TabIndex = 7;
+            this.btnRezGuncellemeBaslat.Text = "Güncelleme Başlat";
+            this.btnRezGuncellemeBaslat.UseVisualStyleBackColor = false;
+            this.btnRezGuncellemeBaslat.Click += new System.EventHandler(this.btnRezGuncellemeBaslat_Click);
             this.tpBiletler.Controls.Add(this.dgvBilet);
             this.tpBiletler.Controls.Add(this.grpBilet);
             this.tpBiletler.Location = new System.Drawing.Point(4, 31);
@@ -1073,10 +880,8 @@
             this.tpBiletler.Size = new System.Drawing.Size(1248, 637);
             this.tpBiletler.TabIndex = 4;
             this.tpBiletler.Text = "Biletler";
-            this.tpBiletler.UseVisualStyleBackColor = true;
-            //
-            // dgvBilet
-            //
+            this.tpBiletler.UseVisualStyleBackColor = false;
+            this.tpBiletler.BackColor = System.Drawing.Color.FromArgb(228, 247, 245);
             this.dgvBilet.AllowUserToAddRows = false;
             this.dgvBilet.AllowUserToDeleteRows = false;
             this.dgvBilet.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
@@ -1092,15 +897,12 @@
             this.dgvBilet.Size = new System.Drawing.Size(822, 604);
             this.dgvBilet.TabIndex = 0;
             this.dgvBilet.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvBilet_CellClick);
-            //
-            // grpBilet
-            //
             this.grpBilet.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Right)));
-            this.grpBilet.Controls.Add(this.lblBiletNot);
-            this.grpBilet.Controls.Add(this.btnBiletTemizle);
+            this.grpBilet.Controls.Add(this.btnBiletGuncellemeBaslat);
             this.grpBilet.Controls.Add(this.btnBiletSil);
             this.grpBilet.Controls.Add(this.btnBiletGuncelle);
             this.grpBilet.Controls.Add(this.btnBiletEkle);
+            this.grpBilet.Controls.Add(this.btnBiletListele);
             this.grpBilet.Controls.Add(this.numBiletFiyat);
             this.grpBilet.Controls.Add(this.lblBiletFiyat);
             this.grpBilet.Controls.Add(this.cmbBiletSinif);
@@ -1115,146 +917,111 @@
             this.grpBilet.TabIndex = 1;
             this.grpBilet.TabStop = false;
             this.grpBilet.Text = "Bilet Bilgileri";
-            //
-            // cmbBiletRezervasyon
-            //
             this.cmbBiletRezervasyon.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbBiletRezervasyon.FormattingEnabled = true;
             this.cmbBiletRezervasyon.Location = new System.Drawing.Point(150, 36);
             this.cmbBiletRezervasyon.Name = "cmbBiletRezervasyon";
             this.cmbBiletRezervasyon.Size = new System.Drawing.Size(226, 28);
             this.cmbBiletRezervasyon.TabIndex = 0;
-            //
-            // lblBiletRez
-            //
             this.lblBiletRez.AutoSize = true;
             this.lblBiletRez.Location = new System.Drawing.Point(16, 41);
             this.lblBiletRez.Name = "lblBiletRez";
             this.lblBiletRez.Text = "Rezervasyon:";
-            //
-            // txtBiletKoltuk
-            //
             this.txtBiletKoltuk.CharacterCasing = System.Windows.Forms.CharacterCasing.Upper;
             this.txtBiletKoltuk.MaxLength = 4;
             this.txtBiletKoltuk.Location = new System.Drawing.Point(150, 80);
             this.txtBiletKoltuk.Name = "txtBiletKoltuk";
             this.txtBiletKoltuk.Size = new System.Drawing.Size(226, 27);
             this.txtBiletKoltuk.TabIndex = 1;
-            //
-            // lblBiletKoltuk
-            //
             this.lblBiletKoltuk.AutoSize = true;
             this.lblBiletKoltuk.Location = new System.Drawing.Point(16, 85);
             this.lblBiletKoltuk.Name = "lblBiletKoltuk";
             this.lblBiletKoltuk.Text = "Koltuk No:";
-            //
-            // cmbBiletSinif
-            //
             this.cmbBiletSinif.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbBiletSinif.FormattingEnabled = true;
             this.cmbBiletSinif.Location = new System.Drawing.Point(150, 124);
             this.cmbBiletSinif.Name = "cmbBiletSinif";
             this.cmbBiletSinif.Size = new System.Drawing.Size(226, 28);
             this.cmbBiletSinif.TabIndex = 2;
-            //
-            // lblBiletSinif
-            //
             this.lblBiletSinif.AutoSize = true;
             this.lblBiletSinif.Location = new System.Drawing.Point(16, 129);
             this.lblBiletSinif.Name = "lblBiletSinif";
             this.lblBiletSinif.Text = "Sınıf:";
-            //
-            // numBiletFiyat
-            //
             this.numBiletFiyat.DecimalPlaces = 2;
             this.numBiletFiyat.Maximum = 1000000;
             this.numBiletFiyat.Location = new System.Drawing.Point(150, 168);
             this.numBiletFiyat.Name = "numBiletFiyat";
             this.numBiletFiyat.Size = new System.Drawing.Size(226, 27);
             this.numBiletFiyat.TabIndex = 3;
-            //
-            // lblBiletFiyat
-            //
             this.lblBiletFiyat.AutoSize = true;
             this.lblBiletFiyat.Location = new System.Drawing.Point(16, 173);
             this.lblBiletFiyat.Name = "lblBiletFiyat";
             this.lblBiletFiyat.Text = "Fiyat (TL):";
-            //
-            // btnBiletEkle
-            //
-            this.btnBiletEkle.BackColor = System.Drawing.Color.FromArgb(39, 174, 96);
+            this.btnBiletListele.BackColor = System.Drawing.Color.FromArgb(9, 107, 110);
+            this.btnBiletListele.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBiletListele.FlatAppearance.BorderSize = 0;
+            this.btnBiletListele.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBiletListele.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnBiletListele.ForeColor = System.Drawing.Color.White;
+            this.btnBiletListele.Location = new System.Drawing.Point(16, 352);
+            this.btnBiletListele.Name = "btnBiletListele";
+            this.btnBiletListele.Size = new System.Drawing.Size(362, 38);
+            this.btnBiletListele.TabIndex = 8;
+            this.btnBiletListele.Text = "LİSTELE";
+            this.btnBiletListele.UseVisualStyleBackColor = false;
+            this.btnBiletListele.Click += new System.EventHandler(this.btnBiletListele_Click);
+            this.btnBiletEkle.BackColor = System.Drawing.Color.FromArgb(22, 140, 118);
             this.btnBiletEkle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnBiletEkle.FlatAppearance.BorderSize = 0;
             this.btnBiletEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBiletEkle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnBiletEkle.ForeColor = System.Drawing.Color.White;
-            this.btnBiletEkle.Location = new System.Drawing.Point(16, 360);
+            this.btnBiletEkle.Location = new System.Drawing.Point(16, 400);
             this.btnBiletEkle.Name = "btnBiletEkle";
             this.btnBiletEkle.Size = new System.Drawing.Size(174, 40);
             this.btnBiletEkle.TabIndex = 4;
             this.btnBiletEkle.Text = "Ekle";
             this.btnBiletEkle.UseVisualStyleBackColor = false;
             this.btnBiletEkle.Click += new System.EventHandler(this.btnBiletEkle_Click);
-            //
-            // btnBiletGuncelle
-            //
-            this.btnBiletGuncelle.BackColor = System.Drawing.Color.FromArgb(41, 128, 185);
+            this.btnBiletGuncelle.BackColor = System.Drawing.Color.FromArgb(25, 112, 148);
             this.btnBiletGuncelle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnBiletGuncelle.FlatAppearance.BorderSize = 0;
             this.btnBiletGuncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBiletGuncelle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnBiletGuncelle.ForeColor = System.Drawing.Color.White;
-            this.btnBiletGuncelle.Location = new System.Drawing.Point(204, 360);
+            this.btnBiletGuncelle.Location = new System.Drawing.Point(204, 400);
             this.btnBiletGuncelle.Name = "btnBiletGuncelle";
             this.btnBiletGuncelle.Size = new System.Drawing.Size(174, 40);
             this.btnBiletGuncelle.TabIndex = 5;
             this.btnBiletGuncelle.Text = "Güncelle";
             this.btnBiletGuncelle.UseVisualStyleBackColor = false;
             this.btnBiletGuncelle.Click += new System.EventHandler(this.btnBiletGuncelle_Click);
-            //
-            // btnBiletSil
-            //
-            this.btnBiletSil.BackColor = System.Drawing.Color.FromArgb(192, 57, 43);
+            this.btnBiletSil.BackColor = System.Drawing.Color.FromArgb(196, 84, 76);
             this.btnBiletSil.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnBiletSil.FlatAppearance.BorderSize = 0;
             this.btnBiletSil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBiletSil.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnBiletSil.ForeColor = System.Drawing.Color.White;
-            this.btnBiletSil.Location = new System.Drawing.Point(16, 412);
+            this.btnBiletSil.Location = new System.Drawing.Point(16, 450);
             this.btnBiletSil.Name = "btnBiletSil";
             this.btnBiletSil.Size = new System.Drawing.Size(174, 40);
             this.btnBiletSil.TabIndex = 6;
             this.btnBiletSil.Text = "Sil";
             this.btnBiletSil.UseVisualStyleBackColor = false;
             this.btnBiletSil.Click += new System.EventHandler(this.btnBiletSil_Click);
-            //
-            // btnBiletTemizle
-            //
-            this.btnBiletTemizle.BackColor = System.Drawing.Color.FromArgb(127, 140, 141);
-            this.btnBiletTemizle.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnBiletTemizle.FlatAppearance.BorderSize = 0;
-            this.btnBiletTemizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBiletTemizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnBiletTemizle.ForeColor = System.Drawing.Color.White;
-            this.btnBiletTemizle.Location = new System.Drawing.Point(204, 412);
-            this.btnBiletTemizle.Name = "btnBiletTemizle";
-            this.btnBiletTemizle.Size = new System.Drawing.Size(174, 40);
-            this.btnBiletTemizle.TabIndex = 7;
-            this.btnBiletTemizle.Text = "Temizle";
-            this.btnBiletTemizle.UseVisualStyleBackColor = false;
-            this.btnBiletTemizle.Click += new System.EventHandler(this.btnBiletTemizle_Click);
-            //
-            // lblBiletNot
-            //
-            this.lblBiletNot.AutoSize = true;
-            this.lblBiletNot.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Italic);
-            this.lblBiletNot.ForeColor = System.Drawing.Color.DimGray;
-            this.lblBiletNot.Location = new System.Drawing.Point(16, 478);
-            this.lblBiletNot.Name = "lblBiletNot";
-            this.lblBiletNot.Text = "Güncelleme veya silme için listeden bir kayıt seçin.";
-            //
-            // tpOdemeler
-            //
+            this.btnBiletGuncellemeBaslat.BackColor = System.Drawing.Color.FromArgb(0, 138, 136);
+            this.btnBiletGuncellemeBaslat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBiletGuncellemeBaslat.FlatAppearance.BorderSize = 0;
+            this.btnBiletGuncellemeBaslat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBiletGuncellemeBaslat.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnBiletGuncellemeBaslat.ForeColor = System.Drawing.Color.White;
+            this.btnBiletGuncellemeBaslat.Location = new System.Drawing.Point(204, 450);
+            this.btnBiletGuncellemeBaslat.Name = "btnBiletGuncellemeBaslat";
+            this.btnBiletGuncellemeBaslat.Size = new System.Drawing.Size(174, 40);
+            this.btnBiletGuncellemeBaslat.TabIndex = 7;
+            this.btnBiletGuncellemeBaslat.Text = "Güncelleme Başlat";
+            this.btnBiletGuncellemeBaslat.UseVisualStyleBackColor = false;
+            this.btnBiletGuncellemeBaslat.Click += new System.EventHandler(this.btnBiletGuncellemeBaslat_Click);
             this.tpOdemeler.Controls.Add(this.dgvOdeme);
             this.tpOdemeler.Controls.Add(this.grpOdeme);
             this.tpOdemeler.Location = new System.Drawing.Point(4, 31);
@@ -1262,10 +1029,8 @@
             this.tpOdemeler.Size = new System.Drawing.Size(1248, 637);
             this.tpOdemeler.TabIndex = 5;
             this.tpOdemeler.Text = "Ödemeler";
-            this.tpOdemeler.UseVisualStyleBackColor = true;
-            //
-            // dgvOdeme
-            //
+            this.tpOdemeler.UseVisualStyleBackColor = false;
+            this.tpOdemeler.BackColor = System.Drawing.Color.FromArgb(228, 247, 245);
             this.dgvOdeme.AllowUserToAddRows = false;
             this.dgvOdeme.AllowUserToDeleteRows = false;
             this.dgvOdeme.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
@@ -1281,15 +1046,12 @@
             this.dgvOdeme.Size = new System.Drawing.Size(822, 604);
             this.dgvOdeme.TabIndex = 0;
             this.dgvOdeme.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvOdeme_CellClick);
-            //
-            // grpOdeme
-            //
             this.grpOdeme.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Right)));
-            this.grpOdeme.Controls.Add(this.lblOdemeNot);
-            this.grpOdeme.Controls.Add(this.btnOdemeTemizle);
+            this.grpOdeme.Controls.Add(this.btnOdemeGuncellemeBaslat);
             this.grpOdeme.Controls.Add(this.btnOdemeSil);
             this.grpOdeme.Controls.Add(this.btnOdemeGuncelle);
             this.grpOdeme.Controls.Add(this.btnOdemeEkle);
+            this.grpOdeme.Controls.Add(this.btnOdemeListele);
             this.grpOdeme.Controls.Add(this.cmbOdemeTuru);
             this.grpOdeme.Controls.Add(this.lblOdemeTur);
             this.grpOdeme.Controls.Add(this.numOdemeTutar);
@@ -1302,130 +1064,101 @@
             this.grpOdeme.TabIndex = 1;
             this.grpOdeme.TabStop = false;
             this.grpOdeme.Text = "Ödeme Bilgileri";
-            //
-            // cmbOdemeBilet
-            //
             this.cmbOdemeBilet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbOdemeBilet.FormattingEnabled = true;
             this.cmbOdemeBilet.Location = new System.Drawing.Point(150, 36);
             this.cmbOdemeBilet.Name = "cmbOdemeBilet";
             this.cmbOdemeBilet.Size = new System.Drawing.Size(226, 28);
             this.cmbOdemeBilet.TabIndex = 0;
-            //
-            // lblOdemeBilet
-            //
             this.lblOdemeBilet.AutoSize = true;
             this.lblOdemeBilet.Location = new System.Drawing.Point(16, 41);
             this.lblOdemeBilet.Name = "lblOdemeBilet";
             this.lblOdemeBilet.Text = "Bilet:";
-            //
-            // numOdemeTutar
-            //
             this.numOdemeTutar.DecimalPlaces = 2;
             this.numOdemeTutar.Maximum = 1000000;
             this.numOdemeTutar.Location = new System.Drawing.Point(150, 80);
             this.numOdemeTutar.Name = "numOdemeTutar";
             this.numOdemeTutar.Size = new System.Drawing.Size(226, 27);
             this.numOdemeTutar.TabIndex = 1;
-            //
-            // lblOdemeTutar
-            //
             this.lblOdemeTutar.AutoSize = true;
             this.lblOdemeTutar.Location = new System.Drawing.Point(16, 85);
             this.lblOdemeTutar.Name = "lblOdemeTutar";
             this.lblOdemeTutar.Text = "Tutar (TL):";
-            //
-            // cmbOdemeTuru
-            //
             this.cmbOdemeTuru.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbOdemeTuru.FormattingEnabled = true;
             this.cmbOdemeTuru.Location = new System.Drawing.Point(150, 124);
             this.cmbOdemeTuru.Name = "cmbOdemeTuru";
             this.cmbOdemeTuru.Size = new System.Drawing.Size(226, 28);
             this.cmbOdemeTuru.TabIndex = 2;
-            //
-            // lblOdemeTur
-            //
             this.lblOdemeTur.AutoSize = true;
             this.lblOdemeTur.Location = new System.Drawing.Point(16, 129);
             this.lblOdemeTur.Name = "lblOdemeTur";
             this.lblOdemeTur.Text = "Ödeme Türü:";
-            //
-            // btnOdemeEkle
-            //
-            this.btnOdemeEkle.BackColor = System.Drawing.Color.FromArgb(39, 174, 96);
+            this.btnOdemeListele.BackColor = System.Drawing.Color.FromArgb(9, 107, 110);
+            this.btnOdemeListele.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnOdemeListele.FlatAppearance.BorderSize = 0;
+            this.btnOdemeListele.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnOdemeListele.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnOdemeListele.ForeColor = System.Drawing.Color.White;
+            this.btnOdemeListele.Location = new System.Drawing.Point(16, 352);
+            this.btnOdemeListele.Name = "btnOdemeListele";
+            this.btnOdemeListele.Size = new System.Drawing.Size(362, 38);
+            this.btnOdemeListele.TabIndex = 8;
+            this.btnOdemeListele.Text = "LİSTELE";
+            this.btnOdemeListele.UseVisualStyleBackColor = false;
+            this.btnOdemeListele.Click += new System.EventHandler(this.btnOdemeListele_Click);
+            this.btnOdemeEkle.BackColor = System.Drawing.Color.FromArgb(22, 140, 118);
             this.btnOdemeEkle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnOdemeEkle.FlatAppearance.BorderSize = 0;
             this.btnOdemeEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOdemeEkle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnOdemeEkle.ForeColor = System.Drawing.Color.White;
-            this.btnOdemeEkle.Location = new System.Drawing.Point(16, 360);
+            this.btnOdemeEkle.Location = new System.Drawing.Point(16, 400);
             this.btnOdemeEkle.Name = "btnOdemeEkle";
             this.btnOdemeEkle.Size = new System.Drawing.Size(174, 40);
             this.btnOdemeEkle.TabIndex = 3;
             this.btnOdemeEkle.Text = "Ekle";
             this.btnOdemeEkle.UseVisualStyleBackColor = false;
             this.btnOdemeEkle.Click += new System.EventHandler(this.btnOdemeEkle_Click);
-            //
-            // btnOdemeGuncelle
-            //
-            this.btnOdemeGuncelle.BackColor = System.Drawing.Color.FromArgb(41, 128, 185);
+            this.btnOdemeGuncelle.BackColor = System.Drawing.Color.FromArgb(25, 112, 148);
             this.btnOdemeGuncelle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnOdemeGuncelle.FlatAppearance.BorderSize = 0;
             this.btnOdemeGuncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOdemeGuncelle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnOdemeGuncelle.ForeColor = System.Drawing.Color.White;
-            this.btnOdemeGuncelle.Location = new System.Drawing.Point(204, 360);
+            this.btnOdemeGuncelle.Location = new System.Drawing.Point(204, 400);
             this.btnOdemeGuncelle.Name = "btnOdemeGuncelle";
             this.btnOdemeGuncelle.Size = new System.Drawing.Size(174, 40);
             this.btnOdemeGuncelle.TabIndex = 4;
             this.btnOdemeGuncelle.Text = "Güncelle";
             this.btnOdemeGuncelle.UseVisualStyleBackColor = false;
             this.btnOdemeGuncelle.Click += new System.EventHandler(this.btnOdemeGuncelle_Click);
-            //
-            // btnOdemeSil
-            //
-            this.btnOdemeSil.BackColor = System.Drawing.Color.FromArgb(192, 57, 43);
+            this.btnOdemeSil.BackColor = System.Drawing.Color.FromArgb(196, 84, 76);
             this.btnOdemeSil.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnOdemeSil.FlatAppearance.BorderSize = 0;
             this.btnOdemeSil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnOdemeSil.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnOdemeSil.ForeColor = System.Drawing.Color.White;
-            this.btnOdemeSil.Location = new System.Drawing.Point(16, 412);
+            this.btnOdemeSil.Location = new System.Drawing.Point(16, 450);
             this.btnOdemeSil.Name = "btnOdemeSil";
             this.btnOdemeSil.Size = new System.Drawing.Size(174, 40);
             this.btnOdemeSil.TabIndex = 5;
             this.btnOdemeSil.Text = "Sil";
             this.btnOdemeSil.UseVisualStyleBackColor = false;
             this.btnOdemeSil.Click += new System.EventHandler(this.btnOdemeSil_Click);
-            //
-            // btnOdemeTemizle
-            //
-            this.btnOdemeTemizle.BackColor = System.Drawing.Color.FromArgb(127, 140, 141);
-            this.btnOdemeTemizle.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnOdemeTemizle.FlatAppearance.BorderSize = 0;
-            this.btnOdemeTemizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnOdemeTemizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnOdemeTemizle.ForeColor = System.Drawing.Color.White;
-            this.btnOdemeTemizle.Location = new System.Drawing.Point(204, 412);
-            this.btnOdemeTemizle.Name = "btnOdemeTemizle";
-            this.btnOdemeTemizle.Size = new System.Drawing.Size(174, 40);
-            this.btnOdemeTemizle.TabIndex = 6;
-            this.btnOdemeTemizle.Text = "Temizle";
-            this.btnOdemeTemizle.UseVisualStyleBackColor = false;
-            this.btnOdemeTemizle.Click += new System.EventHandler(this.btnOdemeTemizle_Click);
-            //
-            // lblOdemeNot
-            //
-            this.lblOdemeNot.AutoSize = true;
-            this.lblOdemeNot.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Italic);
-            this.lblOdemeNot.ForeColor = System.Drawing.Color.DimGray;
-            this.lblOdemeNot.Location = new System.Drawing.Point(16, 478);
-            this.lblOdemeNot.Name = "lblOdemeNot";
-            this.lblOdemeNot.Text = "Güncelleme veya silme için listeden bir kayıt seçin.";
-            //
-            // tpBagajlar
-            //
+            this.btnOdemeGuncellemeBaslat.BackColor = System.Drawing.Color.FromArgb(0, 138, 136);
+            this.btnOdemeGuncellemeBaslat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnOdemeGuncellemeBaslat.FlatAppearance.BorderSize = 0;
+            this.btnOdemeGuncellemeBaslat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnOdemeGuncellemeBaslat.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnOdemeGuncellemeBaslat.ForeColor = System.Drawing.Color.White;
+            this.btnOdemeGuncellemeBaslat.Location = new System.Drawing.Point(204, 450);
+            this.btnOdemeGuncellemeBaslat.Name = "btnOdemeGuncellemeBaslat";
+            this.btnOdemeGuncellemeBaslat.Size = new System.Drawing.Size(174, 40);
+            this.btnOdemeGuncellemeBaslat.TabIndex = 6;
+            this.btnOdemeGuncellemeBaslat.Text = "Güncelleme Başlat";
+            this.btnOdemeGuncellemeBaslat.UseVisualStyleBackColor = false;
+            this.btnOdemeGuncellemeBaslat.Click += new System.EventHandler(this.btnOdemeGuncellemeBaslat_Click);
             this.tpBagajlar.Controls.Add(this.dgvBagaj);
             this.tpBagajlar.Controls.Add(this.grpBagaj);
             this.tpBagajlar.Location = new System.Drawing.Point(4, 31);
@@ -1433,10 +1166,8 @@
             this.tpBagajlar.Size = new System.Drawing.Size(1248, 637);
             this.tpBagajlar.TabIndex = 6;
             this.tpBagajlar.Text = "Bagajlar";
-            this.tpBagajlar.UseVisualStyleBackColor = true;
-            //
-            // dgvBagaj
-            //
+            this.tpBagajlar.UseVisualStyleBackColor = false;
+            this.tpBagajlar.BackColor = System.Drawing.Color.FromArgb(228, 247, 245);
             this.dgvBagaj.AllowUserToAddRows = false;
             this.dgvBagaj.AllowUserToDeleteRows = false;
             this.dgvBagaj.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
@@ -1452,15 +1183,12 @@
             this.dgvBagaj.Size = new System.Drawing.Size(822, 604);
             this.dgvBagaj.TabIndex = 0;
             this.dgvBagaj.CellClick += new System.Windows.Forms.DataGridViewCellEventHandler(this.dgvBagaj_CellClick);
-            //
-            // grpBagaj
-            //
             this.grpBagaj.Anchor = ((System.Windows.Forms.AnchorStyles)(((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Right)));
-            this.grpBagaj.Controls.Add(this.lblBagajNot);
-            this.grpBagaj.Controls.Add(this.btnBagajTemizle);
+            this.grpBagaj.Controls.Add(this.btnBagajGuncellemeBaslat);
             this.grpBagaj.Controls.Add(this.btnBagajSil);
             this.grpBagaj.Controls.Add(this.btnBagajGuncelle);
             this.grpBagaj.Controls.Add(this.btnBagajEkle);
+            this.grpBagaj.Controls.Add(this.btnBagajListele);
             this.grpBagaj.Controls.Add(this.numBagajUcret);
             this.grpBagaj.Controls.Add(this.lblBagajUcret);
             this.grpBagaj.Controls.Add(this.cmbBagajTuru);
@@ -1475,25 +1203,16 @@
             this.grpBagaj.TabIndex = 1;
             this.grpBagaj.TabStop = false;
             this.grpBagaj.Text = "Bagaj Bilgileri";
-            //
-            // cmbBagajBilet
-            //
             this.cmbBagajBilet.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbBagajBilet.FormattingEnabled = true;
             this.cmbBagajBilet.Location = new System.Drawing.Point(150, 36);
             this.cmbBagajBilet.Name = "cmbBagajBilet";
             this.cmbBagajBilet.Size = new System.Drawing.Size(226, 28);
             this.cmbBagajBilet.TabIndex = 0;
-            //
-            // lblBagajBilet
-            //
             this.lblBagajBilet.AutoSize = true;
             this.lblBagajBilet.Location = new System.Drawing.Point(16, 41);
             this.lblBagajBilet.Name = "lblBagajBilet";
             this.lblBagajBilet.Text = "Bilet:";
-            //
-            // numBagajAgirlik
-            //
             this.numBagajAgirlik.DecimalPlaces = 2;
             this.numBagajAgirlik.Maximum = 100;
             this.numBagajAgirlik.Value = 15;
@@ -1501,202 +1220,98 @@
             this.numBagajAgirlik.Name = "numBagajAgirlik";
             this.numBagajAgirlik.Size = new System.Drawing.Size(226, 27);
             this.numBagajAgirlik.TabIndex = 1;
-            //
-            // lblBagajAgirlik
-            //
             this.lblBagajAgirlik.AutoSize = true;
             this.lblBagajAgirlik.Location = new System.Drawing.Point(16, 85);
             this.lblBagajAgirlik.Name = "lblBagajAgirlik";
             this.lblBagajAgirlik.Text = "Ağırlık (kg):";
-            //
-            // cmbBagajTuru
-            //
             this.cmbBagajTuru.DropDownStyle = System.Windows.Forms.ComboBoxStyle.DropDownList;
             this.cmbBagajTuru.FormattingEnabled = true;
             this.cmbBagajTuru.Location = new System.Drawing.Point(150, 124);
             this.cmbBagajTuru.Name = "cmbBagajTuru";
             this.cmbBagajTuru.Size = new System.Drawing.Size(226, 28);
             this.cmbBagajTuru.TabIndex = 2;
-            //
-            // lblBagajTur
-            //
             this.lblBagajTur.AutoSize = true;
             this.lblBagajTur.Location = new System.Drawing.Point(16, 129);
             this.lblBagajTur.Name = "lblBagajTur";
             this.lblBagajTur.Text = "Bagaj Türü:";
-            //
-            // numBagajUcret
-            //
             this.numBagajUcret.DecimalPlaces = 2;
             this.numBagajUcret.Maximum = 100000;
             this.numBagajUcret.Location = new System.Drawing.Point(150, 168);
             this.numBagajUcret.Name = "numBagajUcret";
             this.numBagajUcret.Size = new System.Drawing.Size(226, 27);
             this.numBagajUcret.TabIndex = 3;
-            //
-            // lblBagajUcret
-            //
             this.lblBagajUcret.AutoSize = true;
             this.lblBagajUcret.Location = new System.Drawing.Point(16, 173);
             this.lblBagajUcret.Name = "lblBagajUcret";
             this.lblBagajUcret.Text = "Ücret (TL):";
-            //
-            // btnBagajEkle
-            //
-            this.btnBagajEkle.BackColor = System.Drawing.Color.FromArgb(39, 174, 96);
+            this.btnBagajListele.BackColor = System.Drawing.Color.FromArgb(9, 107, 110);
+            this.btnBagajListele.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBagajListele.FlatAppearance.BorderSize = 0;
+            this.btnBagajListele.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBagajListele.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnBagajListele.ForeColor = System.Drawing.Color.White;
+            this.btnBagajListele.Location = new System.Drawing.Point(16, 352);
+            this.btnBagajListele.Name = "btnBagajListele";
+            this.btnBagajListele.Size = new System.Drawing.Size(362, 38);
+            this.btnBagajListele.TabIndex = 8;
+            this.btnBagajListele.Text = "LİSTELE";
+            this.btnBagajListele.UseVisualStyleBackColor = false;
+            this.btnBagajListele.Click += new System.EventHandler(this.btnBagajListele_Click);
+            this.btnBagajEkle.BackColor = System.Drawing.Color.FromArgb(22, 140, 118);
             this.btnBagajEkle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnBagajEkle.FlatAppearance.BorderSize = 0;
             this.btnBagajEkle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBagajEkle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnBagajEkle.ForeColor = System.Drawing.Color.White;
-            this.btnBagajEkle.Location = new System.Drawing.Point(16, 360);
+            this.btnBagajEkle.Location = new System.Drawing.Point(16, 400);
             this.btnBagajEkle.Name = "btnBagajEkle";
             this.btnBagajEkle.Size = new System.Drawing.Size(174, 40);
             this.btnBagajEkle.TabIndex = 4;
             this.btnBagajEkle.Text = "Ekle";
             this.btnBagajEkle.UseVisualStyleBackColor = false;
             this.btnBagajEkle.Click += new System.EventHandler(this.btnBagajEkle_Click);
-            //
-            // btnBagajGuncelle
-            //
-            this.btnBagajGuncelle.BackColor = System.Drawing.Color.FromArgb(41, 128, 185);
+            this.btnBagajGuncelle.BackColor = System.Drawing.Color.FromArgb(25, 112, 148);
             this.btnBagajGuncelle.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnBagajGuncelle.FlatAppearance.BorderSize = 0;
             this.btnBagajGuncelle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBagajGuncelle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnBagajGuncelle.ForeColor = System.Drawing.Color.White;
-            this.btnBagajGuncelle.Location = new System.Drawing.Point(204, 360);
+            this.btnBagajGuncelle.Location = new System.Drawing.Point(204, 400);
             this.btnBagajGuncelle.Name = "btnBagajGuncelle";
             this.btnBagajGuncelle.Size = new System.Drawing.Size(174, 40);
             this.btnBagajGuncelle.TabIndex = 5;
             this.btnBagajGuncelle.Text = "Güncelle";
             this.btnBagajGuncelle.UseVisualStyleBackColor = false;
             this.btnBagajGuncelle.Click += new System.EventHandler(this.btnBagajGuncelle_Click);
-            //
-            // btnBagajSil
-            //
-            this.btnBagajSil.BackColor = System.Drawing.Color.FromArgb(192, 57, 43);
+            this.btnBagajSil.BackColor = System.Drawing.Color.FromArgb(196, 84, 76);
             this.btnBagajSil.Cursor = System.Windows.Forms.Cursors.Hand;
             this.btnBagajSil.FlatAppearance.BorderSize = 0;
             this.btnBagajSil.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBagajSil.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
             this.btnBagajSil.ForeColor = System.Drawing.Color.White;
-            this.btnBagajSil.Location = new System.Drawing.Point(16, 412);
+            this.btnBagajSil.Location = new System.Drawing.Point(16, 450);
             this.btnBagajSil.Name = "btnBagajSil";
             this.btnBagajSil.Size = new System.Drawing.Size(174, 40);
             this.btnBagajSil.TabIndex = 6;
             this.btnBagajSil.Text = "Sil";
             this.btnBagajSil.UseVisualStyleBackColor = false;
             this.btnBagajSil.Click += new System.EventHandler(this.btnBagajSil_Click);
-            //
-            // btnBagajTemizle
-            //
-            this.btnBagajTemizle.BackColor = System.Drawing.Color.FromArgb(127, 140, 141);
-            this.btnBagajTemizle.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnBagajTemizle.FlatAppearance.BorderSize = 0;
-            this.btnBagajTemizle.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnBagajTemizle.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnBagajTemizle.ForeColor = System.Drawing.Color.White;
-            this.btnBagajTemizle.Location = new System.Drawing.Point(204, 412);
-            this.btnBagajTemizle.Name = "btnBagajTemizle";
-            this.btnBagajTemizle.Size = new System.Drawing.Size(174, 40);
-            this.btnBagajTemizle.TabIndex = 7;
-            this.btnBagajTemizle.Text = "Temizle";
-            this.btnBagajTemizle.UseVisualStyleBackColor = false;
-            this.btnBagajTemizle.Click += new System.EventHandler(this.btnBagajTemizle_Click);
-            //
-            // lblBagajNot
-            //
-            this.lblBagajNot.AutoSize = true;
-            this.lblBagajNot.Font = new System.Drawing.Font("Segoe UI", 8.25F, System.Drawing.FontStyle.Italic);
-            this.lblBagajNot.ForeColor = System.Drawing.Color.DimGray;
-            this.lblBagajNot.Location = new System.Drawing.Point(16, 478);
-            this.lblBagajNot.Name = "lblBagajNot";
-            this.lblBagajNot.Text = "Güncelleme veya silme için listeden bir kayıt seçin.";
-            //
-            // tpRaporlar
-            //
-            this.tpRaporlar.Controls.Add(this.dgvRapor);
-            this.tpRaporlar.Controls.Add(this.btnRaporDoluluk);
-            this.tpRaporlar.Controls.Add(this.btnRaporYolcuOzet);
-            this.tpRaporlar.Controls.Add(this.btnRaporEnPahali);
-            this.tpRaporlar.Location = new System.Drawing.Point(4, 31);
-            this.tpRaporlar.Name = "tpRaporlar";
-            this.tpRaporlar.Size = new System.Drawing.Size(1248, 637);
-            this.tpRaporlar.TabIndex = 7;
-            this.tpRaporlar.Text = "Raporlar";
-            this.tpRaporlar.UseVisualStyleBackColor = true;
-            //
-            // btnRaporEnPahali
-            //
-            this.btnRaporEnPahali.BackColor = System.Drawing.Color.FromArgb(41, 128, 185);
-            this.btnRaporEnPahali.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnRaporEnPahali.FlatAppearance.BorderSize = 0;
-            this.btnRaporEnPahali.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRaporEnPahali.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnRaporEnPahali.ForeColor = System.Drawing.Color.White;
-            this.btnRaporEnPahali.Location = new System.Drawing.Point(16, 18);
-            this.btnRaporEnPahali.Name = "btnRaporEnPahali";
-            this.btnRaporEnPahali.Size = new System.Drawing.Size(230, 40);
-            this.btnRaporEnPahali.TabIndex = 0;
-            this.btnRaporEnPahali.Text = "En Pahalı 5 Uçuş";
-            this.btnRaporEnPahali.UseVisualStyleBackColor = false;
-            this.btnRaporEnPahali.Click += new System.EventHandler(this.btnRaporEnPahali_Click);
-            //
-            // btnRaporYolcuOzet
-            //
-            this.btnRaporYolcuOzet.BackColor = System.Drawing.Color.FromArgb(39, 174, 96);
-            this.btnRaporYolcuOzet.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnRaporYolcuOzet.FlatAppearance.BorderSize = 0;
-            this.btnRaporYolcuOzet.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRaporYolcuOzet.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnRaporYolcuOzet.ForeColor = System.Drawing.Color.White;
-            this.btnRaporYolcuOzet.Location = new System.Drawing.Point(258, 18);
-            this.btnRaporYolcuOzet.Name = "btnRaporYolcuOzet";
-            this.btnRaporYolcuOzet.Size = new System.Drawing.Size(230, 40);
-            this.btnRaporYolcuOzet.TabIndex = 1;
-            this.btnRaporYolcuOzet.Text = "Yolcu Rezervasyon Özeti";
-            this.btnRaporYolcuOzet.UseVisualStyleBackColor = false;
-            this.btnRaporYolcuOzet.Click += new System.EventHandler(this.btnRaporYolcuOzet_Click);
-            //
-            // btnRaporDoluluk
-            //
-            this.btnRaporDoluluk.BackColor = System.Drawing.Color.FromArgb(142, 68, 173);
-            this.btnRaporDoluluk.Cursor = System.Windows.Forms.Cursors.Hand;
-            this.btnRaporDoluluk.FlatAppearance.BorderSize = 0;
-            this.btnRaporDoluluk.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
-            this.btnRaporDoluluk.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
-            this.btnRaporDoluluk.ForeColor = System.Drawing.Color.White;
-            this.btnRaporDoluluk.Location = new System.Drawing.Point(500, 18);
-            this.btnRaporDoluluk.Name = "btnRaporDoluluk";
-            this.btnRaporDoluluk.Size = new System.Drawing.Size(230, 40);
-            this.btnRaporDoluluk.TabIndex = 2;
-            this.btnRaporDoluluk.Text = "Uçuş Doluluk Oranları";
-            this.btnRaporDoluluk.UseVisualStyleBackColor = false;
-            this.btnRaporDoluluk.Click += new System.EventHandler(this.btnRaporDoluluk_Click);
-            //
-            // dgvRapor
-            //
-            this.dgvRapor.AllowUserToAddRows = false;
-            this.dgvRapor.AllowUserToDeleteRows = false;
-            this.dgvRapor.Anchor = ((System.Windows.Forms.AnchorStyles)((((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Bottom) | System.Windows.Forms.AnchorStyles.Left) | System.Windows.Forms.AnchorStyles.Right)));
-            this.dgvRapor.BackgroundColor = System.Drawing.Color.White;
-            this.dgvRapor.BorderStyle = System.Windows.Forms.BorderStyle.FixedSingle;
-            this.dgvRapor.ColumnHeadersHeightSizeMode = System.Windows.Forms.DataGridViewColumnHeadersHeightSizeMode.DisableResizing;
-            this.dgvRapor.Location = new System.Drawing.Point(14, 74);
-            this.dgvRapor.MultiSelect = false;
-            this.dgvRapor.Name = "dgvRapor";
-            this.dgvRapor.ReadOnly = true;
-            this.dgvRapor.RowHeadersVisible = false;
-            this.dgvRapor.SelectionMode = System.Windows.Forms.DataGridViewSelectionMode.FullRowSelect;
-            this.dgvRapor.Size = new System.Drawing.Size(1222, 540);
-            this.dgvRapor.TabIndex = 3;
-            //
-            // MainForm
-            //
+            this.btnBagajGuncellemeBaslat.BackColor = System.Drawing.Color.FromArgb(0, 138, 136);
+            this.btnBagajGuncellemeBaslat.Cursor = System.Windows.Forms.Cursors.Hand;
+            this.btnBagajGuncellemeBaslat.FlatAppearance.BorderSize = 0;
+            this.btnBagajGuncellemeBaslat.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
+            this.btnBagajGuncellemeBaslat.Font = new System.Drawing.Font("Segoe UI", 9.5F, System.Drawing.FontStyle.Bold);
+            this.btnBagajGuncellemeBaslat.ForeColor = System.Drawing.Color.White;
+            this.btnBagajGuncellemeBaslat.Location = new System.Drawing.Point(204, 450);
+            this.btnBagajGuncellemeBaslat.Name = "btnBagajGuncellemeBaslat";
+            this.btnBagajGuncellemeBaslat.Size = new System.Drawing.Size(174, 40);
+            this.btnBagajGuncellemeBaslat.TabIndex = 7;
+            this.btnBagajGuncellemeBaslat.Text = "Güncelleme Başlat";
+            this.btnBagajGuncellemeBaslat.UseVisualStyleBackColor = false;
+            this.btnBagajGuncellemeBaslat.Click += new System.EventHandler(this.btnBagajGuncellemeBaslat_Click);
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
-            this.BackColor = System.Drawing.Color.WhiteSmoke;
+            this.BackColor = System.Drawing.Color.FromArgb(228, 247, 245);
             this.ClientSize = new System.Drawing.Size(1280, 760);
             this.Controls.Add(this.tabAna);
             this.Controls.Add(this.panelUst);
@@ -1743,17 +1358,15 @@
             ((System.ComponentModel.ISupportInitialize)(this.dgvBagaj)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numBagajAgirlik)).EndInit();
             ((System.ComponentModel.ISupportInitialize)(this.numBagajUcret)).EndInit();
-            this.tpRaporlar.ResumeLayout(false);
-            ((System.ComponentModel.ISupportInitialize)(this.dgvRapor)).EndInit();
             this.ResumeLayout(false);
 
         }
 
-        #endregion
-
         private System.Windows.Forms.Panel panelUst;
         private System.Windows.Forms.Label lblBaslik;
-        private System.Windows.Forms.Label lblAltBaslik;
+        private System.Windows.Forms.PictureBox picUcak1;
+        private System.Windows.Forms.PictureBox picUcak2;
+        private System.Windows.Forms.PictureBox picUcak3;
         private System.Windows.Forms.TabControl tabAna;
         private System.Windows.Forms.TabPage tpUcuslar;
         private System.Windows.Forms.DataGridView dgvUcus;
@@ -1773,10 +1386,10 @@
         private System.Windows.Forms.NumericUpDown numUcusKoltuk;
         private System.Windows.Forms.Label lblUcusKoltuk;
         private System.Windows.Forms.Button btnUcusEkle;
+        private System.Windows.Forms.Button btnUcusListele;
         private System.Windows.Forms.Button btnUcusGuncelle;
         private System.Windows.Forms.Button btnUcusSil;
-        private System.Windows.Forms.Button btnUcusTemizle;
-        private System.Windows.Forms.Label lblUcusNot;
+        private System.Windows.Forms.Button btnUcusGuncellemeBaslat;
         private System.Windows.Forms.TabPage tpHavalimanlari;
         private System.Windows.Forms.DataGridView dgvHavalimani;
         private System.Windows.Forms.GroupBox grpHavalimani;
@@ -1787,10 +1400,10 @@
         private System.Windows.Forms.TextBox txtHavSehir;
         private System.Windows.Forms.Label lblHavSehir;
         private System.Windows.Forms.Button btnHavEkle;
+        private System.Windows.Forms.Button btnHavListele;
         private System.Windows.Forms.Button btnHavGuncelle;
         private System.Windows.Forms.Button btnHavSil;
-        private System.Windows.Forms.Button btnHavTemizle;
-        private System.Windows.Forms.Label lblHavNot;
+        private System.Windows.Forms.Button btnHavGuncellemeBaslat;
         private System.Windows.Forms.TabPage tpYolcular;
         private System.Windows.Forms.DataGridView dgvYolcu;
         private System.Windows.Forms.GroupBox grpYolcu;
@@ -1809,10 +1422,10 @@
         private System.Windows.Forms.TextBox txtYolcuEmail;
         private System.Windows.Forms.Label lblYolcuEmail;
         private System.Windows.Forms.Button btnYolcuEkle;
+        private System.Windows.Forms.Button btnYolcuListele;
         private System.Windows.Forms.Button btnYolcuGuncelle;
         private System.Windows.Forms.Button btnYolcuSil;
-        private System.Windows.Forms.Button btnYolcuTemizle;
-        private System.Windows.Forms.Label lblYolcuNot;
+        private System.Windows.Forms.Button btnYolcuGuncellemeBaslat;
         private System.Windows.Forms.TabPage tpRezervasyonlar;
         private System.Windows.Forms.DataGridView dgvRezervasyon;
         private System.Windows.Forms.GroupBox grpRezervasyon;
@@ -1825,10 +1438,10 @@
         private System.Windows.Forms.ComboBox cmbRezervasyonDurum;
         private System.Windows.Forms.Label lblRezDurum;
         private System.Windows.Forms.Button btnRezEkle;
+        private System.Windows.Forms.Button btnRezListele;
         private System.Windows.Forms.Button btnRezGuncelle;
         private System.Windows.Forms.Button btnRezSil;
-        private System.Windows.Forms.Button btnRezTemizle;
-        private System.Windows.Forms.Label lblRezNot;
+        private System.Windows.Forms.Button btnRezGuncellemeBaslat;
         private System.Windows.Forms.TabPage tpBiletler;
         private System.Windows.Forms.DataGridView dgvBilet;
         private System.Windows.Forms.GroupBox grpBilet;
@@ -1841,10 +1454,10 @@
         private System.Windows.Forms.NumericUpDown numBiletFiyat;
         private System.Windows.Forms.Label lblBiletFiyat;
         private System.Windows.Forms.Button btnBiletEkle;
+        private System.Windows.Forms.Button btnBiletListele;
         private System.Windows.Forms.Button btnBiletGuncelle;
         private System.Windows.Forms.Button btnBiletSil;
-        private System.Windows.Forms.Button btnBiletTemizle;
-        private System.Windows.Forms.Label lblBiletNot;
+        private System.Windows.Forms.Button btnBiletGuncellemeBaslat;
         private System.Windows.Forms.TabPage tpOdemeler;
         private System.Windows.Forms.DataGridView dgvOdeme;
         private System.Windows.Forms.GroupBox grpOdeme;
@@ -1855,10 +1468,10 @@
         private System.Windows.Forms.ComboBox cmbOdemeTuru;
         private System.Windows.Forms.Label lblOdemeTur;
         private System.Windows.Forms.Button btnOdemeEkle;
+        private System.Windows.Forms.Button btnOdemeListele;
         private System.Windows.Forms.Button btnOdemeGuncelle;
         private System.Windows.Forms.Button btnOdemeSil;
-        private System.Windows.Forms.Button btnOdemeTemizle;
-        private System.Windows.Forms.Label lblOdemeNot;
+        private System.Windows.Forms.Button btnOdemeGuncellemeBaslat;
         private System.Windows.Forms.TabPage tpBagajlar;
         private System.Windows.Forms.DataGridView dgvBagaj;
         private System.Windows.Forms.GroupBox grpBagaj;
@@ -1871,14 +1484,9 @@
         private System.Windows.Forms.NumericUpDown numBagajUcret;
         private System.Windows.Forms.Label lblBagajUcret;
         private System.Windows.Forms.Button btnBagajEkle;
+        private System.Windows.Forms.Button btnBagajListele;
         private System.Windows.Forms.Button btnBagajGuncelle;
         private System.Windows.Forms.Button btnBagajSil;
-        private System.Windows.Forms.Button btnBagajTemizle;
-        private System.Windows.Forms.Label lblBagajNot;
-        private System.Windows.Forms.TabPage tpRaporlar;
-        private System.Windows.Forms.DataGridView dgvRapor;
-        private System.Windows.Forms.Button btnRaporEnPahali;
-        private System.Windows.Forms.Button btnRaporYolcuOzet;
-        private System.Windows.Forms.Button btnRaporDoluluk;
+        private System.Windows.Forms.Button btnBagajGuncellemeBaslat;
     }
 }

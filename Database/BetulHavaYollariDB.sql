@@ -1,9 +1,3 @@
-/*
-    Proje      : Betül Hava Yolları Otomasyonu
-    Veritabanı : BetulHavaYollariDB (Microsoft SQL Server)
-    İçerik     : Tablolar, indexler, trigger'lar, view'lar, stored procedure'ler ve örnek veriler
-*/
-
 IF DB_ID('BetulHavaYollariDB') IS NOT NULL
 BEGIN
     ALTER DATABASE BetulHavaYollariDB SET SINGLE_USER WITH ROLLBACK IMMEDIATE;
@@ -17,8 +11,6 @@ GO
 USE BetulHavaYollariDB;
 GO
 
--- TABLOLAR
-
 CREATE TABLE Havalimani (
     havalimani_id INT IDENTITY(1,1) PRIMARY KEY,
     kod CHAR(3) NOT NULL UNIQUE,
@@ -29,7 +21,7 @@ GO
 
 CREATE TABLE Ucus (
     ucus_id INT IDENTITY(1,1) PRIMARY KEY,
-    ucus_kodu VARCHAR(8) NOT NULL UNIQUE,
+    ucus_kodu VARCHAR(8) NOT NULL UNIQUE CHECK (ucus_kodu LIKE 'BH[0-9][0-9][0-9][0-9]'),
     kalkis_havalimani_id INT NOT NULL REFERENCES Havalimani(havalimani_id),
     varis_havalimani_id INT NOT NULL REFERENCES Havalimani(havalimani_id),
     kalkis_zamani DATETIME NOT NULL,
@@ -49,7 +41,7 @@ CREATE TABLE Yolcu (
     ad NVARCHAR(30) NOT NULL,
     soyad NVARCHAR(30) NOT NULL,
     dogum_tarihi DATE NOT NULL,
-    cinsiyet CHAR(1) NOT NULL CHECK (cinsiyet IN ('E', 'K')),
+    cinsiyet NVARCHAR(5) NOT NULL CHECK (cinsiyet IN (N'Erkek', N'Kadın')),
     telefon VARCHAR(15) NOT NULL,
     email NVARCHAR(60) NULL
 );
@@ -88,12 +80,10 @@ CREATE TABLE Bagaj (
     bagaj_id INT IDENTITY(1,1) PRIMARY KEY,
     bilet_id INT NOT NULL REFERENCES Bilet(bilet_id),
     agirlik_kg DECIMAL(5,2) NOT NULL CHECK (agirlik_kg > 0),
-    bagaj_turu VARCHAR(10) NOT NULL CHECK (bagaj_turu IN ('El', 'Kayitli')),
+    bagaj_turu NVARCHAR(30) NOT NULL CHECK (bagaj_turu IN (N'Kabin Bagajı', N'Kayıtlı Bagaj')),
     ucret DECIMAL(10,2) NOT NULL DEFAULT 0 CHECK (ucret >= 0)
 );
 GO
-
--- INDEXLER
 
 CREATE INDEX IX_Ucus_Kalkis ON Ucus(kalkis_havalimani_id);
 CREATE INDEX IX_Ucus_Varis ON Ucus(varis_havalimani_id);
@@ -105,9 +95,6 @@ CREATE INDEX IX_Bagaj_Bilet ON Bagaj(bilet_id);
 CREATE INDEX IX_Yolcu_Soyad ON Yolcu(soyad);
 GO
 
--- TRIGGER'LAR
-
--- Bilet kesilince ilgili uçuşun boş koltuk sayısını azaltır.
 CREATE TRIGGER trg_Bilet_KoltukDusur
 ON Bilet
 AFTER INSERT
@@ -125,7 +112,6 @@ BEGIN
 END
 GO
 
--- Bilet silinince ilgili uçuşun boş koltuk sayısını geri artırır.
 CREATE TRIGGER trg_Bilet_KoltukIade
 ON Bilet
 AFTER DELETE
@@ -142,8 +128,6 @@ BEGIN
     ) d ON d.ucus_id = u.ucus_id;
 END
 GO
-
--- VIEW'LAR
 
 CREATE VIEW vw_Havalimani AS
 SELECT h.havalimani_id, h.kod, h.ad, h.sehir,
@@ -212,48 +196,6 @@ INNER JOIN Yolcu y ON y.yolcu_id = r.yolcu_id
 INNER JOIN Ucus u ON u.ucus_id = r.ucus_id;
 GO
 
--- RAPOR VIEW'LARI
-
--- En pahalı 5 uçuş
-CREATE VIEW vw_EnPahaliUcuslar AS
-SELECT TOP 5 u.ucus_id, u.ucus_kodu,
-       hk.kod + ' - ' + hv.kod AS rota,
-       u.kalkis_zamani, u.temel_fiyat
-FROM Ucus u
-INNER JOIN Havalimani hk ON hk.havalimani_id = u.kalkis_havalimani_id
-INNER JOIN Havalimani hv ON hv.havalimani_id = u.varis_havalimani_id
-ORDER BY u.temel_fiyat DESC;
-GO
-
--- Yolcu bazında rezervasyon, bilet ve toplam ödeme özeti
-CREATE VIEW vw_YolcuRezervasyonOzet AS
-SELECT y.yolcu_id, y.ad + ' ' + y.soyad AS yolcu,
-       COUNT(DISTINCT r.rezervasyon_id) AS rezervasyon_sayisi,
-       COUNT(DISTINCT b.bilet_id) AS bilet_sayisi,
-       ISNULL(SUM(o.tutar), 0.00) AS toplam_odeme
-FROM Yolcu y
-LEFT JOIN Rezervasyon r ON r.yolcu_id = y.yolcu_id
-LEFT JOIN Bilet b ON b.rezervasyon_id = r.rezervasyon_id
-LEFT JOIN Odeme o ON o.bilet_id = b.bilet_id
-GROUP BY y.yolcu_id, y.ad, y.soyad;
-GO
-
--- Uçuş doluluk oranları
-CREATE VIEW vw_UcusDoluluk AS
-SELECT u.ucus_id, u.ucus_kodu,
-       hk.kod + ' - ' + hv.kod AS rota,
-       u.toplam_koltuk, u.bos_koltuk,
-       u.toplam_koltuk - u.bos_koltuk AS dolu_koltuk,
-       CAST((u.toplam_koltuk - u.bos_koltuk) * 100.0 / u.toplam_koltuk AS DECIMAL(5,2)) AS doluluk_orani
-FROM Ucus u
-INNER JOIN Havalimani hk ON hk.havalimani_id = u.kalkis_havalimani_id
-INNER JOIN Havalimani hv ON hv.havalimani_id = u.varis_havalimani_id;
-GO
-
--- STORED PROCEDURE'LER
-
--- Havalimanı işlemleri
-
 CREATE PROCEDURE sp_Havalimani_Select
     @havalimani_id INT = NULL
 AS
@@ -300,8 +242,6 @@ BEGIN
     IF @@ROWCOUNT = 0 RAISERROR(N'Havalimanı bulunamadı.', 16, 1);
 END
 GO
-
--- Uçuş işlemleri
 
 CREATE PROCEDURE sp_Ucus_Select
     @ucus_id INT = NULL
@@ -369,8 +309,6 @@ BEGIN
 END
 GO
 
--- Yolcu işlemleri
-
 CREATE PROCEDURE sp_Yolcu_Select
     @yolcu_id INT = NULL
 AS
@@ -387,7 +325,7 @@ CREATE PROCEDURE sp_Yolcu_Insert
     @ad NVARCHAR(30),
     @soyad NVARCHAR(30),
     @dogum_tarihi DATE,
-    @cinsiyet CHAR(1),
+    @cinsiyet NVARCHAR(5),
     @telefon VARCHAR(15),
     @email NVARCHAR(60) = NULL
 AS
@@ -405,7 +343,7 @@ CREATE PROCEDURE sp_Yolcu_Update
     @ad NVARCHAR(30),
     @soyad NVARCHAR(30),
     @dogum_tarihi DATE,
-    @cinsiyet CHAR(1),
+    @cinsiyet NVARCHAR(5),
     @telefon VARCHAR(15),
     @email NVARCHAR(60) = NULL
 AS
@@ -433,8 +371,6 @@ BEGIN
     IF @@ROWCOUNT = 0 RAISERROR(N'Yolcu bulunamadı.', 16, 1);
 END
 GO
-
--- Rezervasyon işlemleri
 
 CREATE PROCEDURE sp_Rezervasyon_Select
     @rezervasyon_id INT = NULL
@@ -498,8 +434,6 @@ BEGIN
     IF @@ROWCOUNT = 0 RAISERROR(N'Rezervasyon bulunamadı.', 16, 1);
 END
 GO
-
--- Bilet işlemleri
 
 CREATE PROCEDURE sp_Bilet_Select
     @bilet_id INT = NULL
@@ -589,8 +523,6 @@ BEGIN
 END
 GO
 
--- Ödeme işlemleri
-
 CREATE PROCEDURE sp_Odeme_Select
     @odeme_id INT = NULL
 AS
@@ -642,8 +574,6 @@ BEGIN
 END
 GO
 
--- Bagaj işlemleri
-
 CREATE PROCEDURE sp_Bagaj_Select
     @bagaj_id INT = NULL
 AS
@@ -658,7 +588,7 @@ GO
 CREATE PROCEDURE sp_Bagaj_Insert
     @bilet_id INT,
     @agirlik_kg DECIMAL(5,2),
-    @bagaj_turu VARCHAR(10),
+    @bagaj_turu NVARCHAR(30),
     @ucret DECIMAL(10,2) = 0
 AS
 BEGIN
@@ -673,7 +603,7 @@ CREATE PROCEDURE sp_Bagaj_Update
     @bagaj_id INT,
     @bilet_id INT,
     @agirlik_kg DECIMAL(5,2),
-    @bagaj_turu VARCHAR(10),
+    @bagaj_turu NVARCHAR(30),
     @ucret DECIMAL(10,2) = 0
 AS
 BEGIN
@@ -698,34 +628,6 @@ BEGIN
 END
 GO
 
--- Rapor işlemleri
-
-CREATE PROCEDURE sp_Rapor_EnPahaliUcuslar
-AS
-BEGIN
-    SET NOCOUNT ON;
-    SELECT * FROM vw_EnPahaliUcuslar;
-END
-GO
-
-CREATE PROCEDURE sp_Rapor_YolcuRezervasyonOzet
-AS
-BEGIN
-    SET NOCOUNT ON;
-    SELECT * FROM vw_YolcuRezervasyonOzet ORDER BY toplam_odeme DESC;
-END
-GO
-
-CREATE PROCEDURE sp_Rapor_UcusDoluluk
-AS
-BEGIN
-    SET NOCOUNT ON;
-    SELECT * FROM vw_UcusDoluluk ORDER BY doluluk_orani DESC, ucus_kodu;
-END
-GO
-
--- ÖRNEK VERİLER
-
 INSERT INTO Havalimani (kod, ad, sehir) VALUES
 ('IST', N'İstanbul Havalimanı', N'İstanbul'),
 ('SAW', N'İstanbul Sabiha Gökçen Havalimanı', N'İstanbul'),
@@ -741,22 +643,22 @@ INSERT INTO Ucus (ucus_kodu, kalkis_havalimani_id, varis_havalimani_id, kalkis_z
 ('BH2402', 1, 4, '2026-12-22T09:30:00', '2026-12-22T10:45:00', 1890.00, 180, 180),
 ('BH0810', 1, 7, '2026-12-23T10:15:00', '2026-12-23T12:30:00', 8950.00, 300, 300),
 ('BH1985', 1, 8, '2026-12-23T14:00:00', '2026-12-23T16:20:00', 9450.00, 300, 300),
-('PC2204', 2, 5, '2026-12-24T08:20:00', '2026-12-24T09:35:00', 1120.00, 189, 189),
-('PC2710', 2, 6, '2026-12-24T18:45:00', '2026-12-24T20:20:00', 1390.00, 189, 189),
+('BH2204', 2, 5, '2026-12-24T08:20:00', '2026-12-24T09:35:00', 1120.00, 189, 189),
 ('BH2410', 1, 5, '2026-12-25T08:00:00', '2026-12-25T09:15:00', 1620.00, 220, 220),
 ('BH0820', 7, 1, '2026-12-26T15:00:00', '2026-12-26T19:10:00', 8250.00, 300, 300),
-('PC2812', 2, 3, '2026-12-27T07:15:00', '2026-12-27T08:20:00', 1350.00, 180, 180),
-('BH2120', 1, 6, '2026-12-28T12:00:00', '2026-12-28T13:35:00', 1350.00, 180, 180);
+('BH2812', 2, 3, '2026-12-27T07:15:00', '2026-12-27T08:20:00', 1350.00, 180, 180),
+('BH2120', 1, 6, '2026-12-28T12:00:00', '2026-12-28T13:35:00', 1350.00, 180, 180),
+('BH2148', 5, 6, '2026-12-21T08:00:00', '2026-12-21T10:00:00', 4000.00, 180, 180);
 
 INSERT INTO Yolcu (tc, ad, soyad, dogum_tarihi, cinsiyet, telefon, email) VALUES
-('12345678901', N'Ahmet', N'Yılmaz', '1988-04-12', 'E', '05321234567', N'ahmet.yilmaz@gmail.com'),
-('23456789012', N'Elif', N'Kaya', '1993-09-25', 'K', '05339876543', N'elif.kaya@hotmail.com'),
-('34567890123', N'Mehmet', N'Demir', '1979-01-18', 'E', '05441112233', N'mehmet.demir@gmail.com'),
-('45678901234', N'Zeynep', N'Çelik', '2001-06-30', 'K', '05052223344', N'zeynep.celik@outlook.com'),
-('56789012345', N'Mustafa', N'Şahin', '1965-11-05', 'E', '05364445566', N'mustafa.sahin@gmail.com'),
-('67890123456', N'Ayşe', N'Yıldız', '1990-03-22', 'K', '05557778899', N'ayse.yildiz@gmail.com'),
-('78901234567', N'Emre', N'Çetin', '1984-07-14', 'E', '05321119988', NULL),
-('89012345678', N'Merve', N'Aydın', '1996-12-03', 'K', '05442223311', N'merve.aydin@hotmail.com');
+('12345678901', N'Ahmet', N'Yılmaz', '1988-04-12', N'Erkek', '05321234567', N'ahmet.yilmaz@gmail.com'),
+('23456789012', N'Elif', N'Kaya', '1993-09-25', N'Kadın', '05339876543', N'elif.kaya@hotmail.com'),
+('34567890123', N'Mehmet', N'Demir', '1979-01-18', N'Erkek', '05441112233', N'mehmet.demir@gmail.com'),
+('45678901234', N'Zeynep', N'Çelik', '2001-06-30', N'Kadın', '05052223344', N'zeynep.celik@outlook.com'),
+('56789012345', N'Mustafa', N'Şahin', '1965-11-05', N'Erkek', '05364445566', N'mustafa.sahin@gmail.com'),
+('67890123456', N'Ayşe', N'Yıldız', '1990-03-22', N'Kadın', '05557778899', N'ayse.yildiz@gmail.com'),
+('78901234567', N'Emre', N'Çetin', '1984-07-14', N'Erkek', '05321119988', NULL),
+('89012345678', N'Merve', N'Aydın', '1996-12-03', N'Kadın', '05442223311', N'merve.aydin@hotmail.com');
 
 INSERT INTO Rezervasyon (pnr, yolcu_id, ucus_id, rezervasyon_tarihi, durum) VALUES
 ('K7M2QX', 1, 1,  '2026-12-10T09:15:00', 'Aktif'),
@@ -764,13 +666,12 @@ INSERT INTO Rezervasyon (pnr, yolcu_id, ucus_id, rezervasyon_tarihi, durum) VALU
 ('H2W8LP', 3, 3,  '2026-12-11T14:30:00', 'Aktif'),
 ('Y6N3CD', 4, 5,  '2026-12-11T16:45:00', 'Aktif'),
 ('P9V5KA', 5, 1,  '2026-12-12T08:20:00', 'Aktif'),
-('F3J7RT', 6, 7,  '2026-12-12T11:05:00', 'Aktif'),
-('M8C2XE', 7, 9,  '2026-12-12T15:40:00', 'Aktif'),
+('F3J7RT', 6, 6,  '2026-12-12T11:05:00', 'Aktif'),
+('M8C2XE', 7, 8,  '2026-12-12T15:40:00', 'Aktif'),
 ('B5Q9HN', 8, 4,  '2026-12-13T09:50:00', 'Aktif'),
-('Z4D7WS', 1, 8,  '2026-12-13T13:25:00', 'Iptal'),
-('N2G6YU', 2, 10, '2026-12-14T10:35:00', 'Aktif');
+('Z4D7WS', 1, 7,  '2026-12-13T13:25:00', 'Iptal'),
+('N2G6YU', 2, 9, '2026-12-14T10:35:00', 'Aktif');
 
--- Bilet kayıtları eklenince trigger uçuşların boş koltuk sayısını otomatik azaltır.
 INSERT INTO Bilet (rezervasyon_id, koltuk_no, sinif, fiyat, bilet_tarihi) VALUES
 (1, '12A', 'Ekonomi',  1450.00,  '2026-12-10T09:20:00'),
 (2, '14C', 'Ekonomi',  1890.00,  '2026-12-10T10:10:00'),
@@ -793,12 +694,12 @@ INSERT INTO Odeme (bilet_id, tutar, odeme_turu, odeme_tarihi) VALUES
 (8, 6990.00,  'Havale',     '2026-12-13T10:05:00');
 
 INSERT INTO Bagaj (bilet_id, agirlik_kg, bagaj_turu, ucret) VALUES
-(1, 15.00, 'Kayitli', 450.00),
-(3, 25.00, 'Kayitli', 0.00),
-(4, 7.00,  'El',      0.00),
-(6, 20.00, 'Kayitli', 600.00),
-(8, 8.00,  'El',      0.00),
-(8, 25.00, 'Kayitli', 0.00);
+(1, 15.00, N'Kayıtlı Bagaj', 450.00),
+(3, 25.00, N'Kayıtlı Bagaj', 0.00),
+(4, 7.00,  N'Kabin Bagajı',  0.00),
+(6, 20.00, N'Kayıtlı Bagaj', 600.00),
+(8, 8.00,  N'Kabin Bagajı',  0.00),
+(8, 25.00, N'Kayıtlı Bagaj', 0.00);
 
 PRINT N'BetulHavaYollariDB kurulumu başarıyla tamamlandı.';
 GO
