@@ -20,6 +20,7 @@ namespace BetulHavaYollariOtomasyonu
         private int seciliOdemeId = 0;
         private int seciliBagajId = 0;
         private Random rastgele = new Random();
+        public bool CikisYapildi { get; private set; }
 
         public MainForm()
         {
@@ -61,6 +62,13 @@ namespace BetulHavaYollariOtomasyonu
                 grid.RowTemplate.Height = 27;
                 grid.AutoSizeColumnsMode = DataGridViewAutoSizeColumnsMode.DisplayedCells;
                 grid.AllowUserToResizeRows = false;
+            }
+
+            Label[] bilgiler = { lblUcusBilgi, lblHavBilgi, lblYolcuBilgi, lblRezBilgi, lblBiletBilgi, lblOdemeBilgi, lblBagajBilgi };
+
+            foreach (Label bilgi in bilgiler)
+            {
+                bilgi.BringToFront();
             }
 
             GroupBox[] gruplar = { grpUcus, grpHavalimani, grpYolcu, grpRezervasyon, grpBilet, grpOdeme, grpBagaj };
@@ -188,6 +196,7 @@ namespace BetulHavaYollariOtomasyonu
                 }
 
                 KolonGizle(dgvHavalimani, "havalimani_id");
+                lblHavBilgi.Visible = false;
                 HavalimaniComboDoldur();
             }
             catch (Exception ex)
@@ -382,6 +391,7 @@ namespace BetulHavaYollariOtomasyonu
                 }
 
                 KolonGizle(dgvUcus, "ucus_id", "kalkis_havalimani_id", "varis_havalimani_id", "kalkis_kod", "kalkis_sehir", "varis_kod", "varis_sehir");
+                lblUcusBilgi.Visible = false;
                 UcusComboDoldur();
             }
             catch (Exception ex)
@@ -638,6 +648,7 @@ namespace BetulHavaYollariOtomasyonu
                 }
 
                 KolonGizle(dgvYolcu, "yolcu_id", "ad_soyad");
+                lblYolcuBilgi.Visible = false;
                 YolcuComboDoldur();
             }
             catch (Exception ex)
@@ -893,6 +904,7 @@ namespace BetulHavaYollariOtomasyonu
                 }
 
                 KolonGizle(dgvRezervasyon, "rezervasyon_id", "yolcu_id", "ucus_id");
+                lblRezBilgi.Visible = false;
                 RezervasyonComboDoldur();
             }
             catch (Exception ex)
@@ -1123,6 +1135,7 @@ namespace BetulHavaYollariOtomasyonu
                 }
 
                 KolonGizle(dgvBilet, "bilet_id", "rezervasyon_id");
+                lblBiletBilgi.Visible = false;
                 BiletComboDoldur();
             }
             catch (Exception ex)
@@ -1349,6 +1362,7 @@ namespace BetulHavaYollariOtomasyonu
                 }
 
                 KolonGizle(dgvOdeme, "odeme_id", "bilet_id");
+                lblOdemeBilgi.Visible = false;
             }
             catch (Exception ex)
             {
@@ -1539,6 +1553,7 @@ namespace BetulHavaYollariOtomasyonu
                 }
 
                 KolonGizle(dgvBagaj, "bagaj_id", "bilet_id");
+                lblBagajBilgi.Visible = false;
             }
             catch (Exception ex)
             {
@@ -1710,6 +1725,17 @@ namespace BetulHavaYollariOtomasyonu
             }
 
             BagajSatiriniAktar(dgvBagaj.SelectedRows[0]);
+        }
+
+        private void btnCikis_Click(object sender, EventArgs e)
+        {
+            DialogResult cevap = MessageBox.Show("Oturumu kapatıp başlangıç ekranına dönmek istiyor musunuz?", "Çıkış Yap", MessageBoxButtons.YesNo, MessageBoxIcon.Question);
+
+            if (cevap == DialogResult.Yes)
+            {
+                CikisYapildi = true;
+                this.Close();
+            }
         }
     }
 }

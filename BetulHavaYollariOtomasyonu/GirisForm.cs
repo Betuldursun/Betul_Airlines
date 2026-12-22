@@ -51,7 +51,18 @@ namespace BetulHavaYollariOtomasyonu
                 MainForm anaForm = new MainForm();
                 this.Hide();
                 anaForm.ShowDialog();
-                this.Close();
+                bool cikisYapildi = anaForm.CikisYapildi;
+                anaForm.Dispose();
+
+                if (cikisYapildi)
+                {
+                    this.Show();
+                    this.Activate();
+                }
+                else
+                {
+                    this.Close();
+                }
             }
             catch (Exception ex)
             {
