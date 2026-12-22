@@ -34,6 +34,8 @@ C# WinForms ve Microsoft SQL Server ile geliştirilmiş, uçuş ve rezervasyon s
 
 Veritabanı adı: `BetulHavaYollariDB`. Tablolar 3. normal formda tasarlanmış, birincil ve yabancı anahtarlarla ilişkilendirilmiştir.
 
+![Veritabanı Diyagramı](docs/veritabani_diyagrami.png)
+
 ```mermaid
 erDiagram
     Havalimani ||--o{ Ucus : kalkis
@@ -146,6 +148,7 @@ BetulHavaYollariOtomasyonu/
 Database/
     BetulHavaYollariDB.sql    Tablolar, yordamlar, görünümler, triggerlar, örnek veriler
 docs/screenshots/             Ekran görüntüleri
+docs/veritabani_diyagrami.png Veritabanı diyagramı görseli
 ```
 
 ## Kullanılan Teknolojiler
