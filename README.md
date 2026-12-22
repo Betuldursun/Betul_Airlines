@@ -6,6 +6,7 @@ C# WinForms ve Microsoft SQL Server ile geliştirilmiş, uçuş ve rezervasyon s
 
 - 7 modül tek ana ekranda sekmeler halinde: Uçuşlar, Havalimanları, Yolcular, Rezervasyonlar, Biletler, Ödemeler ve Bagajlar.
 - Her modülde `LİSTELE`, `Ekle`, `Güncelle`, `Sil` ve `Güncelleme Başlat` işlemleri.
+- Tablolar açılışta boş gelir; kayıtlar `LİSTELE` butonuna basıldığında ekranda görünür.
 - Tüm veritabanı işlemleri parametreli saklı yordamlarla (`CommandType.StoredProcedure`) yapılır; arayüzde gömülü SQL cümlesi bulunmaz.
 - Bilet eklendiğinde uçuşun boş koltuk sayısı azalır, bilet silindiğinde otomatik olarak geri artar (trigger).
 - Rezervasyon PNR kodu otomatik üretilir; uçuş kodu `BHxxxx` biçimindedir.

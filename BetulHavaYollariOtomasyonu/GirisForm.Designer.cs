@@ -32,7 +32,7 @@ namespace BetulHavaYollariOtomasyonu
             this.panelUst.Dock = System.Windows.Forms.DockStyle.Top;
             this.panelUst.Location = new System.Drawing.Point(0, 0);
             this.panelUst.Name = "panelUst";
-            this.panelUst.Size = new System.Drawing.Size(560, 96);
+            this.panelUst.Size = new System.Drawing.Size(500, 96);
             this.panelUst.TabIndex = 0;
             this.lblBaslik.AutoSize = true;
             this.lblBaslik.Font = new System.Drawing.Font("Segoe UI", 20F, System.Drawing.FontStyle.Bold);
@@ -42,7 +42,7 @@ namespace BetulHavaYollariOtomasyonu
             this.lblBaslik.Text = "Betül Hava Yolları";
             this.picUcak1.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.picUcak1.BackColor = System.Drawing.Color.Transparent;
-            this.picUcak1.Location = new System.Drawing.Point(482, 18);
+            this.picUcak1.Location = new System.Drawing.Point(426, 18);
             this.picUcak1.Name = "picUcak1";
             this.picUcak1.Size = new System.Drawing.Size(56, 56);
             this.picUcak1.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -50,7 +50,7 @@ namespace BetulHavaYollariOtomasyonu
             this.picUcak1.TabStop = false;
             this.picUcak2.Anchor = ((System.Windows.Forms.AnchorStyles)((System.Windows.Forms.AnchorStyles.Top | System.Windows.Forms.AnchorStyles.Right)));
             this.picUcak2.BackColor = System.Drawing.Color.Transparent;
-            this.picUcak2.Location = new System.Drawing.Point(442, 52);
+            this.picUcak2.Location = new System.Drawing.Point(386, 52);
             this.picUcak2.Name = "picUcak2";
             this.picUcak2.Size = new System.Drawing.Size(30, 30);
             this.picUcak2.SizeMode = System.Windows.Forms.PictureBoxSizeMode.Zoom;
@@ -58,9 +58,9 @@ namespace BetulHavaYollariOtomasyonu
             this.picUcak2.TabStop = false;
             this.lblGirisNot.Font = new System.Drawing.Font("Segoe UI", 12F);
             this.lblGirisNot.ForeColor = System.Drawing.Color.FromArgb(6, 70, 78);
-            this.lblGirisNot.Location = new System.Drawing.Point(30, 252);
+            this.lblGirisNot.Location = new System.Drawing.Point(30, 201);
             this.lblGirisNot.Name = "lblGirisNot";
-            this.lblGirisNot.Size = new System.Drawing.Size(500, 30);
+            this.lblGirisNot.Size = new System.Drawing.Size(440, 30);
             this.lblGirisNot.TabIndex = 2;
             this.lblGirisNot.Text = "Sisteme giriş yapmak için tıklayınız";
             this.lblGirisNot.TextAlign = System.Drawing.ContentAlignment.MiddleCenter;
@@ -70,9 +70,9 @@ namespace BetulHavaYollariOtomasyonu
             this.btnBaglan.FlatStyle = System.Windows.Forms.FlatStyle.Flat;
             this.btnBaglan.Font = new System.Drawing.Font("Segoe UI", 12F, System.Drawing.FontStyle.Bold);
             this.btnBaglan.ForeColor = System.Drawing.Color.White;
-            this.btnBaglan.Location = new System.Drawing.Point(30, 300);
+            this.btnBaglan.Location = new System.Drawing.Point(30, 241);
             this.btnBaglan.Name = "btnBaglan";
-            this.btnBaglan.Size = new System.Drawing.Size(500, 54);
+            this.btnBaglan.Size = new System.Drawing.Size(440, 54);
             this.btnBaglan.TabIndex = 1;
             this.btnBaglan.Text = "BAĞLAN";
             this.btnBaglan.UseVisualStyleBackColor = false;
@@ -80,7 +80,7 @@ namespace BetulHavaYollariOtomasyonu
             this.AutoScaleDimensions = new System.Drawing.SizeF(7F, 15F);
             this.AutoScaleMode = System.Windows.Forms.AutoScaleMode.Font;
             this.BackColor = System.Drawing.Color.FromArgb(228, 247, 245);
-            this.ClientSize = new System.Drawing.Size(560, 560);
+            this.ClientSize = new System.Drawing.Size(500, 400);
             this.Controls.Add(this.lblGirisNot);
             this.Controls.Add(this.btnBaglan);
             this.Controls.Add(this.panelUst);

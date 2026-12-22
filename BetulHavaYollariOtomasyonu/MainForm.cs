@@ -30,7 +30,7 @@ namespace BetulHavaYollariOtomasyonu
         {
             TemaAyarla();
             ComboAyarlariniYap();
-            ListeleriYukle();
+            CombolariYukle();
             TemizleHavalimani();
             TemizleUcus();
             TemizleYolcu();
@@ -158,15 +158,13 @@ namespace BetulHavaYollariOtomasyonu
             }
         }
 
-        private void ListeleriYukle()
+        private void CombolariYukle()
         {
-            HavalimaniYukle();
-            UcusYukle();
-            YolcuYukle();
-            RezervasyonYukle();
-            BiletYukle();
-            OdemeYukle();
-            BagajYukle();
+            HavalimaniComboDoldur();
+            UcusComboDoldur();
+            YolcuComboDoldur();
+            RezervasyonComboDoldur();
+            BiletComboDoldur();
         }
 
         private void btnHavListele_Click(object sender, EventArgs e)
